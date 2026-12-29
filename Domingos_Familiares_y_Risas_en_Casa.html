@@ -1,0 +1,2859 @@
+<!DOCTYPE html>
+<html lang="es-419">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="vitals">
+  <title>Estudio de Shadowing en Inglés — IPA Americano y 16 Tiempos Verbales</title>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Vitals) */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      /* Text */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      /* Rules */
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      /* Accents */
+      --primary: #0f7c8a;
+      --on-primary: #ffffff;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --error-hover: #8f1c16;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      /* Semantic */
+      --positive: #2e7d4f;
+      --warning: #b86e00;
+      --warning-bg: #fdf4e3;
+      --warning-text: #7a4800;
+      --positive-bg: #e7f4ec;
+      --error-bg: #fcebe9;
+      --focus: #0f7c8a;
+
+      /* Fonts */
+      --font-headline: 'Figtree', sans-serif;
+      --font-body: 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Figtree', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-shell {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header */
+    .app-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .header-copy { max-width: 62ch; }
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      letter-spacing: -0.015em;
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .lede {
+      font-size: 1.0625rem;
+      line-height: 1.55;
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+      margin: var(--space-sm) 0 0 0;
+    }
+
+    /* Status cards row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .status-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .status-card[data-status="ok"] { border-left-color: var(--tertiary); }
+    .status-card[data-status="alert"] { border-left-color: var(--error); }
+    .status-card[data-status="warn"] { border-left-color: var(--warning); }
+
+    .kpi-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.75rem;
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .kpi-sub {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+    .kpi-sub.is-ok { color: var(--secondary); font-weight: 700; }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+      position: relative;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+      width: 0%;
+    }
+    .progress-fill.goal-met { background: var(--tertiary); }
+
+    /* Chips */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: 0.25rem 0.7rem;
+      border-radius: var(--rounded-full);
+      background: var(--positive-bg);
+      color: var(--secondary);
+      white-space: nowrap;
+    }
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-status="warn"] {
+      background: var(--warning-bg);
+      color: var(--warning-text);
+    }
+    .chip[data-status="alert"] {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    /* Main workspace two-column asymmetric grid */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .panel-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      letter-spacing: -0.015em;
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    /* Mode Tabs */
+    .tab-row {
+      display: flex;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-xs);
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: transparent;
+      border: 0;
+      border-bottom: 3px solid transparent;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+      border-radius: var(--rounded) var(--rounded) 0 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .tab-btn:hover {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .tab-btn[aria-selected="true"] {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    /* Controls Grid */
+    .controls-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0.03em;
+    }
+    .select-input, .text-input, .textarea-input {
+      width: 100%;
+      background: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: 0.625rem 0.75rem;
+      min-height: 44px;
+      color: var(--on-surface);
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .select-input { padding-right: 2rem; }
+    .textarea-input {
+      min-height: 96px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    .select-input:focus, .text-input:focus, .textarea-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 20%, transparent);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 44px;
+      padding: 0.625rem 1.1rem;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background: var(--background);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-low);
+    }
+    .btn-ghost {
+      background: var(--surface-container-low);
+      border-color: var(--outline-variant);
+      color: var(--on-surface);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn-danger {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .btn-danger:hover:not(:disabled) {
+      background: var(--error-hover);
+    }
+    .btn-ok {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Callout for Grammar Formula */
+    .grammar-callout {
+      background: var(--primary-container);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--on-primary-container);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .grammar-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .grammar-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      margin: 0;
+    }
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+      font-size: 0.875rem;
+    }
+    .formula-item {
+      background: var(--background);
+      border-radius: var(--rounded);
+      padding: 0.5rem 0.7rem;
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+    }
+    .formula-item strong { color: var(--on-primary-container); }
+
+    /* Interactive Sentence Stage */
+    .stage-box {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .stage-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .word-tokens {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem 0.4rem;
+      align-items: baseline;
+      line-height: 1.4;
+    }
+    .word-btn {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 0.35rem 0.65rem;
+      min-height: 44px;
+      font-family: var(--font-body);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .word-btn:hover {
+      background: var(--surface-container);
+    }
+    .word-btn.is-selected {
+      box-shadow: 0 0 0 2px var(--primary);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .word-btn.is-speaking {
+      background: var(--primary);
+      color: var(--on-primary);
+      transform: translateY(-2px);
+    }
+    .word-btn.is-speaking .word-sub-ipa { color: var(--on-primary); opacity: 0.9; }
+
+    /* Feedback states */
+    .word-btn.eval-ok {
+      background: var(--positive-bg);
+      border-color: var(--tertiary);
+      color: var(--secondary);
+    }
+    .word-btn.eval-warn {
+      background: var(--warning-bg);
+      border-color: var(--warning);
+      color: var(--warning-text);
+    }
+    .word-btn.eval-miss {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .word-sub-ipa {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 400;
+      color: var(--on-surface-variant);
+      margin-top: 0.1rem;
+    }
+
+    .translation-box {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .translation-es {
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .full-ipa-line {
+      font-family: var(--font-mono);
+      font-size: 0.9375rem;
+      color: var(--on-primary-container);
+      background: var(--primary-container);
+      padding: 0.5rem 0.75rem;
+      border-radius: var(--rounded);
+      word-break: break-word;
+      margin: 0;
+    }
+
+    /* Audio / Speech Controls */
+    .audio-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: space-between;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .speed-group {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+    .pill-toggle {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-full);
+      padding: 0.35rem 0.75rem;
+      min-height: 36px;
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill-toggle[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Mic Meter & Transcript */
+    .mic-panel {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .mic-panel.is-listening {
+      border-left-color: var(--error);
+    }
+    .mic-bar-track {
+      height: 8px;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .mic-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 80ms linear;
+    }
+    .mic-panel.is-listening .mic-bar-fill {
+      background: var(--error);
+    }
+    .transcript-readout {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      min-height: 1.5rem;
+    }
+
+    /* Right column: Inspector & IPA Reference */
+    .inspector-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .word-hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .word-hero-term {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.75rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .word-hero-ipa {
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin: 0.15rem 0 0 0;
+    }
+    .phoneme-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
+      gap: var(--space-sm);
+    }
+    .phoneme-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 0.5rem 0.65rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+    .phoneme-sym {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--on-primary-container);
+    }
+    .phoneme-cue {
+      font-size: 0.8rem;
+      color: var(--on-surface-variant);
+      line-height: 1.3;
+    }
+
+    .feedback-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      max-height: 220px;
+      overflow-y: auto;
+    }
+    .feedback-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: 0.45rem 0.65rem;
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      font-size: 0.875rem;
+    }
+
+    /* IPA Conventions & Reference Accordion */
+    details.ipa-guide {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    details.ipa-guide summary {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--on-surface);
+    }
+    .conventions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .convention-box {
+      background: var(--surface-container-low);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .convention-box h4 {
+      margin: 0 0 0.35rem 0;
+      font-family: var(--font-headline);
+      font-size: 1rem;
+      color: var(--on-primary-container);
+    }
+    .convention-box p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+
+    .app-footer {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-md);
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    .inline-msg {
+      font-size: 0.875rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: var(--rounded);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      display: none;
+    }
+    .inline-msg.is-visible { display: block; }
+    .inline-msg.is-error {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    @media (max-width: 920px) {
+      .workspace-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md) var(--space-sm); gap: var(--space-md); }
+      .panel { padding: var(--space-md); }
+      .stage-box { padding: var(--space-md); }
+      .word-btn { font-size: 1.1rem; padding: 0.3rem 0.55rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <main class="page-grid">
+      <header class="app-header">
+        <div class="header-copy">
+          <p class="kicker">Práctica diaria de pronunciación y gramática</p>
+          <h1 class="title">Estudio de Shadowing en Inglés Americano</h1>
+          <p class="lede">Escucha frases o textos propios, repite al instante con tu micrófono para recibir evaluación palabra por palabra y explora la transcripción fonética fiel al IPA General American junto con su traducción al español.</p>
+        </div>
+        <div class="action-bar">
+          <button type="button" class="btn btn-ghost" id="btn-toggle-timer" onclick="toggleDailyTimer()">
+            <i data-lucide="play" width="18" height="18" aria-hidden="true"></i>
+            <span id="timer-btn-label">Iniciar sesión (10 min)</span>
+          </button>
+          <button type="button" class="btn btn-ghost" id="btn-reset-day" onclick="resetDailyProgress(this)">
+            Reiniciar hoy
+          </button>
+        </div>
+      </header>
+
+      <!-- KPI & 10-minute habit bar -->
+      <section class="kpi-grid" aria-label="Progreso diario de shadowing">
+        <div class="status-card" id="kpi-card-time" data-status="info">
+          <div class="kpi-top">
+            <span class="kpi-label">Meta diaria (10:00 min)</span>
+            <span class="chip" id="kpi-goal-chip" data-status="info">En progreso</span>
+          </div>
+          <div class="kpi-value" id="kpi-time-val">00:00 / 10:00</div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="daily-progress-fill"></div>
+          </div>
+          <span class="kpi-sub" id="kpi-time-sub">Se activa automáticamente al escuchar o grabar.</span>
+        </div>
+
+        <div class="status-card" id="kpi-card-acc" data-status="info">
+          <div class="kpi-top">
+            <span class="kpi-label">Precisión de pronunciación</span>
+            <span class="chip" id="kpi-acc-chip" data-status="info">Sin grabar</span>
+          </div>
+          <div class="kpi-value" id="kpi-acc-val">—%</div>
+          <span class="kpi-sub" id="kpi-acc-sub">Pulsa «Grabar y evaluar» para analizar cada palabra.</span>
+        </div>
+
+        <div class="status-card" id="kpi-card-streak" data-status="ok">
+          <div class="kpi-top">
+            <span class="kpi-label">Prácticas completadas</span>
+            <span class="chip" id="kpi-streak-chip">Racha: 0 días</span>
+          </div>
+          <div class="kpi-value" id="kpi-phrases-val">0 frases</div>
+          <span class="kpi-sub" id="kpi-tense-sub">Tiempo activo: Presente simple</span>
+        </div>
+      </section>
+
+      <!-- Main Workspace -->
+      <section class="workspace-grid" aria-label="Área de práctica de shadowing">
+        <!-- Left column: Generator / Custom text + Interactive Shadowing Stage -->
+        <div class="panel">
+          <div class="tab-row" role="tablist" aria-label="Fuente del texto de práctica">
+            <button type="button" role="tab" class="tab-btn" id="tab-ai" aria-selected="true" onclick="switchInputMode('ai')">
+              <i data-lucide="sparkles" width="18" height="18" aria-hidden="true"></i>
+              Generado con IA (16 tiempos)
+            </button>
+            <button type="button" role="tab" class="tab-btn" id="tab-custom" aria-selected="false" onclick="switchInputMode('custom')">
+              <i data-lucide="pen-line" width="18" height="18" aria-hidden="true"></i>
+              Texto personalizado
+            </button>
+          </div>
+
+          <!-- AI Mode Controls -->
+          <div id="panel-ai-controls">
+            <div class="controls-row">
+              <div class="field-group">
+                <label class="field-label" for="select-tense">Tiempo verbal (16 tiempos)</label>
+                <select class="select-input" id="select-tense" onchange="onTenseChange()">
+                  <optgroup label="Pasado (6 tiempos)">
+                    <option value="past_simple">1. Pasado simple</option>
+                    <option value="past_continuous">2. Pasado continuo</option>
+                    <option value="past_perfect">3. Pasado perfecto simple</option>
+                    <option value="past_perfect_continuous">4. Pasado perfecto continuo</option>
+                    <option value="conditional_perfect">5. Condicional perfecto</option>
+                    <option value="conditional_perfect_continuous">6. Condicional perfecto continuo</option>
+                  </optgroup>
+                  <optgroup label="Presente (5 tiempos)">
+                    <option value="present_simple" selected>7. Presente simple</option>
+                    <option value="present_continuous">8. Presente continuo</option>
+                    <option value="present_perfect">9. Presente perfecto</option>
+                    <option value="present_perfect_continuous">10. Presente perfecto continuo</option>
+                    <option value="conditional_simple">11. Condicional simple</option>
+                  </optgroup>
+                  <optgroup label="Futuro (5 tiempos)">
+                    <option value="future_simple">12. Futuro simple (will)</option>
+                    <option value="future_going_to">13. Futuro simple (going to)</option>
+                    <option value="future_continuous">14. Futuro continuo</option>
+                    <option value="future_perfect">15. Futuro perfecto</option>
+                    <option value="future_perfect_continuous">16. Futuro perfecto continuo</option>
+                  </optgroup>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="select-polarity">Forma gramatical</label>
+                <select class="select-input" id="select-polarity" onchange="generatePracticeText()">
+                  <option value="mixed" selected>Variado (Afirm., Neg., Interr.)</option>
+                  <option value="affirmative">Afirmativo</option>
+                  <option value="negative">Negativo</option>
+                  <option value="interrogative">Interrogativo</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="select-length">Extensión</label>
+                <select class="select-input" id="select-length" onchange="generatePracticeText()">
+                  <option value="sentence" selected>Frase corta</option>
+                  <option value="paragraph">Párrafo corto (2–3 oraciones)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="action-bar" style="margin-top: var(--space-md);">
+              <button type="button" class="btn btn-primary" onclick="generatePracticeText()">
+                <i data-lucide="refresh-cw" width="18" height="18" aria-hidden="true"></i>
+                Generar nueva frase / párrafo
+              </button>
+              <button type="button" class="btn btn-ghost" onclick="loadSourceSample()">
+                Cargar texto de práctica familiar
+              </button>
+            </div>
+
+            <!-- Grammar Structure Callout -->
+            <div class="grammar-callout" style="margin-top: var(--space-md);" id="grammar-callout">
+              <div class="grammar-header">
+                <h3 class="grammar-title" id="grammar-tense-name">Presente simple</h3>
+                <span class="chip" data-status="info" id="grammar-category-chip">Presente</span>
+              </div>
+              <span id="grammar-usage" style="font-size: 0.9rem;"></span>
+              <div class="formula-grid" id="grammar-formulas"></div>
+            </div>
+          </div>
+
+          <!-- Custom Text Controls -->
+          <div id="panel-custom-controls" style="display: none;">
+            <div class="field-group">
+              <label class="field-label" for="custom-english-input">Escribe o pega tu frase o párrafo en inglés</label>
+              <textarea class="textarea-input" id="custom-english-input" placeholder="Ejemplo: My grandma arrives first with fresh bread every Sunday."></textarea>
+            </div>
+            <div class="field-group" style="margin-top: var(--space-sm);">
+              <label class="field-label" for="custom-spanish-input">Traducción al español (opcional: si la dejas vacía se traduce automáticamente)</label>
+              <input type="text" class="text-input" id="custom-spanish-input" placeholder="Traducción automática si se deja en blanco…">
+            </div>
+            <div class="action-bar" style="margin-top: var(--space-md);">
+              <button type="button" class="btn btn-primary" onclick="applyCustomText()">
+                <i data-lucide="check" width="18" height="18" aria-hidden="true"></i>
+                Cargar texto para shadowing
+              </button>
+              <button type="button" class="btn btn-ghost" onclick="insertCustomPreset()">
+                Probar ejemplo de texto
+              </button>
+            </div>
+          </div>
+
+          <div class="inline-msg" id="stage-message" role="status" aria-live="polite"></div>
+
+          <!-- Interactive Shadowing Stage -->
+          <div class="stage-box">
+            <div class="stage-meta">
+              <span class="chip" data-status="info" id="stage-mode-badge">Afirmativo · Haz clic en cualquier palabra</span>
+              <div class="action-bar">
+                <button type="button" class="pill-toggle" id="btn-toggle-ipa" aria-pressed="true" onclick="toggleInlineIpa()">
+                  Mostrar IPA bajo palabras
+                </button>
+                <button type="button" class="pill-toggle" id="btn-toggle-trans" aria-pressed="true" onclick="toggleTranslationView()">
+                  Mostrar traducción
+                </button>
+              </div>
+            </div>
+
+            <div class="word-tokens" id="word-tokens-container" aria-label="Palabras interactivas de la frase"></div>
+
+            <p class="full-ipa-line" id="full-ipa-line" aria-label="Transcripción IPA completa"></p>
+
+            <div class="translation-box" id="translation-box">
+              <span class="kpi-label">Traducción al español</span>
+              <p class="translation-es" id="translation-es-text"></p>
+            </div>
+
+            <!-- Dictation Audio Toolbar -->
+            <div class="audio-toolbar">
+              <div class="action-bar">
+                <button type="button" class="btn btn-primary" id="btn-speak" onclick="speakCurrentText()">
+                  <i data-lucide="volume-2" width="18" height="18" aria-hidden="true"></i>
+                  <span id="speak-btn-label">Dictar frase</span>
+                </button>
+                <button type="button" class="btn btn-ghost" id="btn-shadow-loop" aria-pressed="false" onclick="toggleShadowLoop()">
+                  <i data-lucide="repeat" width="18" height="18" aria-hidden="true"></i>
+                  <span id="loop-btn-label">Repetir ×2</span>
+                </button>
+              </div>
+
+              <div class="speed-group" aria-label="Velocidad de dictado">
+                <span class="field-label">Velocidad:</span>
+                <button type="button" class="pill-toggle" data-speed="0.75" aria-pressed="false" onclick="setSpeechRate(0.75)">0.75×</button>
+                <button type="button" class="pill-toggle" data-speed="0.9" aria-pressed="true" onclick="setSpeechRate(0.9)">0.9×</button>
+                <button type="button" class="pill-toggle" data-speed="1" aria-pressed="false" onclick="setSpeechRate(1)">1.0×</button>
+                <button type="button" class="pill-toggle" data-speed="1.15" aria-pressed="false" onclick="setSpeechRate(1.15)">1.15×</button>
+              </div>
+            </div>
+
+            <!-- Microphone Recording & Evaluation -->
+            <div class="mic-panel" id="mic-panel">
+              <div class="stage-meta">
+                <div>
+                  <span class="kpi-label">Tu repetición (Shadowing con micrófono)</span>
+                  <div class="transcript-readout" id="mic-transcript-readout">Pulsa «Grabar y evaluar» mientras repites en voz alta al ritmo del audio.</div>
+                </div>
+                <div class="action-bar">
+                  <button type="button" class="btn btn-secondary" id="btn-record" onclick="toggleRecording()">
+                    <i data-lucide="mic" width="18" height="18" aria-hidden="true"></i>
+                    <span id="record-btn-label">Grabar y evaluar</span>
+                  </button>
+                  <button type="button" class="btn btn-ghost" id="btn-clear-eval" onclick="clearEvaluation()">
+                    Limpiar
+                  </button>
+                </div>
+              </div>
+              <div class="mic-bar-track" aria-hidden="true">
+                <div class="mic-bar-fill" id="mic-level-fill"></div>
+              </div>
+              <div id="fallback-eval-box" style="display: none; margin-top: var(--space-xs);">
+                <label class="field-label" for="manual-spoken-input">Tu navegador no soporta reconocimiento de voz automático en esta vista; escribe o dicta lo que pronunciaste para probar la comparación palabra por palabra:</label>
+                <div class="action-bar" style="margin-top: 0.35rem;">
+                  <input type="text" class="text-input" id="manual-spoken-input" style="flex: 1 1 220px;" placeholder="Escribe aquí tu repetición en inglés…">
+                  <button type="button" class="btn btn-secondary" onclick="evaluateManualTranscript()">Evaluar texto</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right column: Phonetic Inspector & Word-by-Word Feedback -->
+        <aside class="inspector-stack" aria-label="Inspector fonético y retroalimentación">
+          <!-- Word Inspector -->
+          <div class="panel" id="inspector-panel">
+            <div class="kpi-top">
+              <span class="kpi-label">Inspector fonético (General American)</span>
+              <span class="chip" data-status="info" id="inspector-pos-chip">Palabra seleccionada</span>
+            </div>
+
+            <div class="word-hero">
+              <div>
+                <h2 class="word-hero-term" id="insp-word">Selecciona una palabra</h2>
+                <p class="word-hero-ipa" id="insp-ipa">/—/</p>
+              </div>
+              <div class="action-bar">
+                <button type="button" class="btn btn-secondary" onclick="speakSelectedWord(0.95)">
+                  <i data-lucide="volume-2" width="18" height="18" aria-hidden="true"></i>
+                  Escuchar
+                </button>
+                <button type="button" class="btn btn-ghost" onclick="speakSelectedWord(0.68)">
+                  Lento
+                </button>
+              </div>
+            </div>
+
+            <div class="translation-box">
+              <span class="kpi-label">Significado en español</span>
+              <p class="translation-es" id="insp-spanish">Haz clic en cualquier palabra de la frase para ver su traducción y desglose sonido por sonido.</p>
+            </div>
+
+            <div>
+              <span class="kpi-label" style="display: block; margin-bottom: var(--space-xs);">Desglose de sonidos (American IPA Chart)</span>
+              <div class="phoneme-list" id="insp-phonemes"></div>
+            </div>
+          </div>
+
+          <!-- Word-by-word evaluation details -->
+          <div class="panel" id="eval-detail-panel">
+            <div class="kpi-top">
+              <span class="kpi-label">Diagnóstico palabra por palabra</span>
+              <span class="chip" id="eval-summary-chip" data-status="info">Esperando audio</span>
+            </div>
+            <div class="feedback-list" id="eval-feedback-list">
+              <p style="margin: 0; color: var(--on-surface-variant); font-size: 0.9rem;">Cuando grabes tu repetición, aquí verás qué palabras acertaste (verde), cuáles estuvieron cerca (ámbar) y cuáles requieren práctica (rojo), junto con lo que detectó el micrófono.</p>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- General American IPA Conventions Reference -->
+      <details class="ipa-guide">
+        <summary>
+          <span>Convenciones del IPA Americano (General American) usadas en esta app</span>
+          <span class="chip" data-status="info">Ver guía fonética</span>
+        </summary>
+        <div class="conventions-grid">
+          <div class="convention-box">
+            <h4>/ˈə/ en lugar de /ʌ/ (Schwa acentuada)</h4>
+            <p>Siguiendo el American IPA Chart, palabras como <em>dust</em> (/ˈdəst/), <em>Sunday</em> (/ˈsənˌdeɪ/) o <em>someone</em> (/ˈsəmˌwən/) usan <strong>/ˈə/</strong> (una schwa acentuada con mayor energía y duración) en vez del símbolo tradicional /ʌ/, en línea con diccionarios estadounidenses como CMU y New Oxford American.</p>
+          </div>
+          <div class="convention-box">
+            <h4>/ɹ/ en lugar de /r/ (R prevocálica)</h4>
+            <p>Se emplea el símbolo fonético exacto <strong>/ɹ/</strong> para el sonido de la R inglesa americana (como en <em>red</em> /ˈɹɛd/ o <em>bread</em> /ˈbɹɛd/), en lugar de simplificarlo como /r/.</p>
+          </div>
+          <div class="convention-box">
+            <h4>/ɝ/ para vocales coloreadas con R</h4>
+            <p>Se usa <strong>/ɝ/</strong> (como en <em>purple</em> /ˈpɝpəl/, <em>nurse</em> /ˈnɝs/ o <em>turn</em> /ˈtɝn/) para representar la vocal con coloración R característica del inglés estadounidense general.</p>
+          </div>
+        </div>
+      </details>
+
+      <footer class="app-footer">
+        <span>Fuentes de referencia: <strong>American IPA Chart</strong> (General American, convenciones /ˈə/, /ɹ/, /ɝ/) y guía de <strong>16 tiempos verbales del inglés (British Council)</strong>.</span>
+        <span>Compatible con GitHub Pages · Guardado local automático de sesión</span>
+      </footer>
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* ============================================================
+       1. 16 VERB TENSES DATA (British Council Guide)
+       ============================================================ */
+    const TENSES = {
+      past_simple: {
+        name: `Pasado simple`,
+        category: `Pasado`,
+        usage: `Acciones o estados que comenzaron y finalizaron en un momento determinado del pasado.`,
+        aff: `Sujeto + verbo en pasado + complemento`,
+        neg: `Sujeto + did + not + verbo en infinitivo + complemento`,
+        int: `Did + sujeto + verbo en infinitivo + complemento?`
+      },
+      past_continuous: {
+        name: `Pasado continuo`,
+        category: `Pasado`,
+        usage: `Acciones o estados que estaban en desarrollo durante un momento del pasado.`,
+        aff: `Sujeto + was/were + verbo-ing + complemento`,
+        neg: `Sujeto + was/were + not + verbo-ing + complemento`,
+        int: `Was/Were + sujeto + verbo-ing + complemento?`
+      },
+      past_perfect: {
+        name: `Pasado perfecto simple`,
+        category: `Pasado`,
+        usage: `Secuencias de eventos en el pasado para indicar qué acción ocurrió primero.`,
+        aff: `Sujeto + had + participio + complemento`,
+        neg: `Sujeto + had + not + participio + complemento`,
+        int: `Had + sujeto + participio + complemento?`
+      },
+      past_perfect_continuous: {
+        name: `Pasado perfecto continuo`,
+        category: `Pasado`,
+        usage: `Acción continua en el pasado que venía desarrollándose antes de otra acción pasada.`,
+        aff: `Sujeto + had + been + verbo-ing + complemento`,
+        neg: `Sujeto + had + not + been + verbo-ing + complemento`,
+        int: `Had + sujeto + been + verbo-ing + complemento?`
+      },
+      conditional_perfect: {
+        name: `Condicional perfecto`,
+        category: `Pasado`,
+        usage: `Acciones que pudieron haber ocurrido en el pasado, pero no sucedieron por alguna razón.`,
+        aff: `Sujeto + would + have + participio + complemento`,
+        neg: `Sujeto + would + not + have + participio + complemento`,
+        int: `Would + sujeto + have + participio + complemento?`
+      },
+      conditional_perfect_continuous: {
+        name: `Condicional perfecto continuo`,
+        category: `Pasado`,
+        usage: `Situaciones hipotéticas del pasado con mayor duración que habrían estado ocurriendo.`,
+        aff: `Sujeto + would + have been + verbo-ing + complemento`,
+        neg: `Sujeto + would + not + have been + verbo-ing + complemento`,
+        int: `Would + sujeto + have been + verbo-ing + complemento?`
+      },
+      present_simple: {
+        name: `Presente simple`,
+        category: `Presente`,
+        usage: `Hábitos, rutinas diarias, hechos generales y acciones con periodicidad específica.`,
+        aff: `Sujeto + verbo (+ s/es en 3.ª pers.) + complemento`,
+        neg: `Sujeto + do/does + not + verbo + complemento`,
+        int: `Do/Does + sujeto + verbo + complemento?`
+      },
+      present_continuous: {
+        name: `Presente continuo`,
+        category: `Presente`,
+        usage: `Acciones o estados que ocurren justo ahora o de manera continua en el presente.`,
+        aff: `Sujeto + am/is/are + verbo-ing + complemento`,
+        neg: `Sujeto + am/is/are + not + verbo-ing + complemento`,
+        int: `Am/Is/Are + sujeto + verbo-ing + complemento?`
+      },
+      present_perfect: {
+        name: `Presente perfecto`,
+        category: `Presente`,
+        usage: `Acciones iniciadas en el pasado que continúan o tienen relevancia en el presente.`,
+        aff: `Sujeto + have/has + participio + complemento`,
+        neg: `Sujeto + have/has + not + participio + complemento`,
+        int: `Have/Has + sujeto + participio + complemento?`
+      },
+      present_perfect_continuous: {
+        name: `Presente perfecto continuo`,
+        category: `Presente`,
+        usage: `Acciones que empezaron en el pasado y siguen desarrollándose hasta este momento.`,
+        aff: `Sujeto + have/has + been + verbo-ing + complemento`,
+        neg: `Sujeto + have/has + not + been + verbo-ing + complemento`,
+        int: `Have/Has + sujeto + been + verbo-ing + complemento?`
+      },
+      conditional_simple: {
+        name: `Condicional simple`,
+        category: `Presente`,
+        usage: `Situaciones hipotéticas en el presente que ocurrirían bajo otra condición.`,
+        aff: `Sujeto + would + verbo en infinitivo + complemento`,
+        neg: `Sujeto + would + not + verbo en infinitivo + complemento`,
+        int: `Would + sujeto + verbo en infinitivo + complemento?`
+      },
+      future_simple: {
+        name: `Futuro simple (will)`,
+        category: `Futuro`,
+        usage: `Decisiones espontáneas, promesas o predicciones sobre el futuro.`,
+        aff: `Sujeto + will + verbo en infinitivo + complemento`,
+        neg: `Sujeto + will + not + verbo en infinitivo + complemento`,
+        int: `Will + sujeto + verbo en infinitivo + complemento?`
+      },
+      future_going_to: {
+        name: `Futuro simple (going to)`,
+        category: `Futuro`,
+        usage: `Planes concretos o acciones que seguramente se realizarán en el futuro.`,
+        aff: `Sujeto + am/is/are + going to + verbo + complemento`,
+        neg: `Sujeto + am/is/are + not + going to + verbo + complemento`,
+        int: `Am/Is/Are + sujeto + going to + verbo + complemento?`
+      },
+      future_continuous: {
+        name: `Futuro continuo`,
+        category: `Futuro`,
+        usage: `Acciones o estados que estarán en progreso durante un momento futuro.`,
+        aff: `Sujeto + will + be + verbo-ing + complemento`,
+        neg: `Sujeto + will + not + be + verbo-ing + complemento`,
+        int: `Will + sujeto + be + verbo-ing + complemento?`
+      },
+      future_perfect: {
+        name: `Futuro perfecto`,
+        category: `Futuro`,
+        usage: `Acciones o metas que ya estarán completadas antes de un punto futuro.`,
+        aff: `Sujeto + will + have + participio + complemento`,
+        neg: `Sujeto + will + not + have + participio + complemento`,
+        int: `Will + sujeto + have + participio + complemento?`
+      },
+      future_perfect_continuous: {
+        name: `Futuro perfecto continuo`,
+        category: `Futuro`,
+        usage: `Acciones en progreso cuya duración se proyecta hasta un punto futuro.`,
+        aff: `Sujeto + will + have been + verbo-ing + complemento`,
+        neg: `Sujeto + will + not + have been + verbo-ing + complemento`,
+        int: `Will + sujeto + have been + verbo-ing + complemento?`
+      }
+    };
+
+    /* ============================================================
+       2. AI COMBINATORIAL SENTENCE GENERATOR (16 Tenses × 3 Polarities)
+       ============================================================ */
+    const SUBJECTS = [
+      { en: `I`, es: `Yo`, person: `1s`, bePres: `am`, bePast: `was`, havePres: `have`, doPres: `do`, objPron: `me` },
+      { en: `You`, es: `Tú`, person: `2s`, bePres: `are`, bePast: `were`, havePres: `have`, doPres: `do`, objPron: `you` },
+      { en: `She`, es: `Ella`, person: `3s`, bePres: `is`, bePast: `was`, havePres: `has`, doPres: `does`, objPron: `her` },
+      { en: `He`, es: `Él`, person: `3s`, bePres: `is`, bePast: `was`, havePres: `has`, doPres: `does`, objPron: `him` },
+      { en: `My grandma`, es: `Mi abuela`, person: `3s`, bePres: `is`, bePast: `was`, havePres: `has`, doPres: `does`, objPron: `her` },
+      { en: `We`, es: `Nosotros`, person: `1p`, bePres: `are`, bePast: `were`, havePres: `have`, doPres: `do`, objPron: `us` },
+      { en: `They`, es: `Ellos`, person: `3p`, bePres: `are`, bePast: `were`, havePres: `have`, doPres: `do`, objPron: `them` }
+    ];
+
+    const ACTIONS = [
+      {
+        base: `practice`, s3: `practices`, past: `practiced`, part: `practiced`, ing: `practicing`,
+        esInf: `practicar`, esPres: { '1s': `practico`, '2s': `practicas`, '3s': `practica`, '1p': `practicamos`, '3p': `practican` },
+        esPast: { '1s': `practiqué`, '2s': `practicaste`, '3s': `practicó`, '1p': `practicamos`, '3p': `practicaron` },
+        esImp: { '1s': `practicaba`, '2s': `practicabas`, '3s': `practicaba`, '1p': `practicábamos`, '3p': `practicaban` },
+        esPart: `practicado`, esGer: `practicando`,
+        obj: `English pronunciation`, objEs: `la pronunciación en inglés`,
+        timePast: `yesterday morning`, timePastEs: `ayer por la mañana`,
+        timePres: `every morning`, timePresEs: `todas las mañanas`,
+        timeFut: `tomorrow morning`, timeFutEs: `mañana por la mañana`
+      },
+      {
+        base: `study`, s3: `studies`, past: `studied`, part: `studied`, ing: `studying`,
+        esInf: `estudiar`, esPres: { '1s': `estudio`, '2s': `estudias`, '3s': `estudia`, '1p': `estudiamos`, '3p': `estudian` },
+        esPast: { '1s': `estudié`, '2s': `estudiaste`, '3s': `estudió`, '1p': `estudiamos`, '3p': `estudiaron` },
+        esImp: { '1s': `estudiaba`, '2s': `estudiabas`, '3s': `estudiaba`, '1p': `estudiábamos`, '3p': `estudiaban` },
+        esPart: `estudiado`, esGer: `estudiando`,
+        obj: `English verbs`, objEs: `los verbos en inglés`,
+        timePast: `last night`, timePastEs: `anoche`,
+        timePres: `every day`, timePresEs: `todos los días`,
+        timeFut: `next week`, timeFutEs: `la próxima semana`
+      },
+      {
+        base: `prepare`, s3: `prepares`, past: `prepared`, part: `prepared`, ing: `preparing`,
+        esInf: `preparar`, esPres: { '1s': `preparo`, '2s': `preparas`, '3s': `prepara`, '1p': `preparamos`, '3p': `preparan` },
+        esPast: { '1s': `preparé`, '2s': `preparaste`, '3s': `preparó`, '1p': `preparamos`, '3p': `prepararon` },
+        esImp: { '1s': `preparaba`, '2s': `preparabas`, '3s': `preparaba`, '1p': `preparábamos`, '3p': `preparaban` },
+        esPart: `preparado`, esGer: `preparando`,
+        obj: `fresh bread`, objEs: `pan fresco`,
+        timePast: `before dinner`, timePastEs: `antes de la cena`,
+        timePres: `every Sunday`, timePresEs: `cada domingo`,
+        timeFut: `by Sunday evening`, timeFutEs: `para el domingo por la tarde`
+      },
+      {
+        base: `finish`, s3: `finishes`, past: `finished`, part: `finished`, ing: `finishing`,
+        esInf: `terminar`, esPres: { '1s': `termino`, '2s': `terminas`, '3s': `termina`, '1p': `terminamos`, '3p': `terminan` },
+        esPast: { '1s': `terminé`, '2s': `terminaste`, '3s': `terminó`, '1p': `terminamos`, '3p': `terminaron` },
+        esImp: { '1s': `terminaba`, '2s': `terminabas`, '3s': `terminaba`, '1p': `terminábamos`, '3p': `terminaban` },
+        esPart: `terminado`, esGer: `terminando`,
+        obj: `the homework`, objEs: `la tarea`,
+        timePast: `before they went out`, timePastEs: `antes de salir`,
+        timePres: `on time`, timePresEs: `a tiempo`,
+        timeFut: `by next year`, timeFutEs: `para el próximo año`
+      },
+      {
+        base: `watch`, s3: `watches`, past: `watched`, part: `watched`, ing: `watching`,
+        esInf: `ver`, esPres: { '1s': `veo`, '2s': `ves`, '3s': `ve`, '1p': `vemos`, '3p': `ven` },
+        esPast: { '1s': `vi`, '2s': `viste`, '3s': `vio`, '1p': `vimos`, '3p': `vieron` },
+        esImp: { '1s': `veía`, '2s': `veías`, '3s': `veía`, '1p': `veíamos`, '3p': `veían` },
+        esPart: `visto`, esGer: `viendo`,
+        obj: `a new movie`, objEs: `una película nueva`,
+        timePast: `at eight`, timePastEs: `a las ocho`,
+        timePres: `every weekend`, timePresEs: `cada fin de semana`,
+        timeFut: `all day tomorrow`, timeFutEs: `todo el día mañana`
+      },
+      {
+        base: `write`, s3: `writes`, past: `wrote`, part: `written`, ing: `writing`,
+        esInf: `escribir`, esPres: { '1s': `escribo`, '2s': `escribes`, '3s': `escribe`, '1p': `escribimos`, '3p': `escriben` },
+        esPast: { '1s': `escribí`, '2s': `escribiste`, '3s': `escribió`, '1p': `escribimos`, '3p': `escribieron` },
+        esImp: { '1s': `escribía`, '2s': `escribías`, '3s': `escribía`, '1p': `escribíamos`, '3p': `escribían` },
+        esPart: `escrito`, esGer: `escribiendo`,
+        obj: `short poems`, objEs: `poemas cortos`,
+        timePast: `last summer`, timePastEs: `el verano pasado`,
+        timePres: `in a notebook`, timePresEs: `en un cuaderno`,
+        timeFut: `later tonight`, timeFutEs: `más tarde esta noche`
+      },
+      {
+        base: `play`, s3: `plays`, past: `played`, part: `played`, ing: `playing`,
+        esInf: `jugar`, esPres: { '1s': `juego`, '2s': `juegas`, '3s': `juega`, '1p': `jugamos`, '3p': `juegan` },
+        esPast: { '1s': `jugué`, '2s': `jugaste`, '3s': `jugó`, '1p': `jugamos`, '3p': `jugaron` },
+        esImp: { '1s': `jugaba`, '2s': `jugabas`, '3s': `jugaba`, '1p': `jugábamos`, '3p': `jugaban` },
+        esPart: `jugado`, esGer: `jugando`,
+        obj: `football outside`, objEs: `fútbol afuera`,
+        timePast: `when it started to rain`, timePastEs: `cuando empezó a llover`,
+        timePres: `all morning`, timePresEs: `toda la mañana`,
+        timeFut: `for two hours`, timeFutEs: `durante dos horas`
+      },
+      {
+        base: `tell`, s3: `tells`, past: `told`, part: `told`, ing: `telling`,
+        esInf: `contar`, esPres: { '1s': `cuento`, '2s': `cuentas`, '3s': `cuenta`, '1p': `contamos`, '3p': `cuentan` },
+        esPast: { '1s': `conté`, '2s': `contaste`, '3s': `contó`, '1p': `contamos`, '3p': `contaron` },
+        esImp: { '1s': `contaba`, '2s': `contabas`, '3s': `contaba`, '1p': `contábamos`, '3p': `contaban` },
+        esPart: `contado`, esGer: `contando`,
+        obj: `the same joke`, objEs: `el mismo chiste`,
+        timePast: `at family dinner`, timePastEs: `en la cena familiar`,
+        timePres: `every Sunday`, timePresEs: `todos los domingos`,
+        timeFut: `at the party`, timeFutEs: `en la fiesta`
+      }
+    ];
+
+    function lowerFirst(str) {
+      if (!str) return str;
+      if (str.startsWith(`I `) || str === `I`) return str;
+      return str.charAt(0).toLowerCase() + str.slice(1);
+    }
+
+    function capFirst(str) {
+      if (!str) return str;
+      return str.charAt(0).toUpperCase() + str.slice(1);
+    }
+
+    function buildSentence(tenseId, polarity, subjIdx, actIdx) {
+      const s = SUBJECTS[subjIdx % SUBJECTS.length];
+      const a = ACTIONS[actIdx % ACTIONS.length];
+      const p = s.person;
+      const esSubj = s.es;
+      const sLow = lowerFirst(s.en);
+      const esSubjLow = esSubj.toLowerCase();
+
+      let en = ``;
+      let es = ``;
+
+      const esHave = { '1s': `he`, '2s': `has`, '3s': `ha`, '1p': `hemos`, '3p': `han` }[p];
+      const esHad = { '1s': `había`, '2s': `habías`, '3s': `había`, '1p': `habíamos`, '3p': `habían` }[p];
+      const esWould = { '1s': `haría`, '2s': `harías`, '3s': `haría`, '1p': `haríamos`, '3p': `harían` }[p];
+      const esWouldHave = { '1s': `habría`, '2s': `habrías`, '3s': `habría`, '1p': `habríamos`, '3p': `habrían` }[p];
+      const esWillAux = { '1s': `voy a`, '2s': `vas a`, '3s': `va a`, '1p': `vamos a`, '3p': `van a` }[p];
+      const esBePres = { '1s': `estoy`, '2s': `estás`, '3s': `está`, '1p': `estamos`, '3p': `están` }[p];
+      const esBePast = { '1s': `estaba`, '2s': `estabas`, '3s': `estaba`, '1p': `estábamos`, '3p': `estaban` }[p];
+      const esWillBe = { '1s': `estaré`, '2s': `estarás`, '3s': `estará`, '1p': `estaremos`, '3p': `estarán` }[p];
+      const esWillHave = { '1s': `habré`, '2s': `habrás`, '3s': `habrá`, '1p': `habremos`, '3p': `habrán` }[p];
+
+      switch (tenseId) {
+        case `past_simple`:
+          if (polarity === `affirmative`) {
+            en = `${s.en} ${a.past} ${a.obj} ${a.timePast}.`;
+            es = `${esSubj} ${a.esPast[p]} ${a.objEs} ${a.timePastEs}.`;
+          } else if (polarity === `negative`) {
+            en = `${s.en} did not ${a.base} ${a.obj} ${a.timePast}.`;
+            es = `${esSubj} no ${a.esPast[p]} ${a.objEs} ${a.timePastEs}.`;
+          } else {
+            en = `Did ${sLow} ${a.base} ${a.obj} ${a.timePast}?`;
+            es = `¿${esSubj} ${a.esPast[p]} ${a.objEs} ${a.timePastEs}?`;
+          }
+          break;
+
+        case `past_continuous`:
+          if (polarity === `affirmative`) {
+            en = `${s.en} ${s.bePast} ${a.ing} ${a.obj} ${a.timePast}.`;
+            es = `${esSubj} ${esBePast} ${a.esGer} ${a.objEs} ${a.timePastEs}.`;
+          } else if (polarity === `negative`) {
+            en = `${s.en} ${s.bePast} not ${a.ing} ${a.obj} ${a.timePast}.`;
+            es = `${esSubj} no ${esBePast} ${a.esGer} ${a.objEs} ${a.timePastEs}.`;
+          } else {
+            en = `${capFirst(s.bePast)} ${sLow} ${a.ing} ${a.obj} ${a.timePast}?`;
+            es = `¿${esSubj} ${esBePast} ${a.esGer} ${a.objEs} ${a.timePastEs}?`;
+          }
+          break;
+
+        case `past_perfect`:
+          if (polarity === `affirmative`) {
+            en = `${s.en} had ${a.part} ${a.obj} ${a.timePast}.`;
+            es = `${esSubj} ${esHad} ${a.esPart} ${a.objEs} ${a.timePastEs}.`;
+          } else if (polarity === `negative`) {
+            en = `${s.en} had not ${a.part} ${a.obj} ${a.timePast}.`;
+            es = `${esSubj} no ${esHad} ${a.esPart} ${a.objEs} ${a.timePastEs}.`;
+          } else {
+            en = `Had ${sLow} ${a.part} ${a.obj} ${a.timePast}?`;
+            es = `¿${esSubj} ${esHad} ${a.esPart} ${a.objEs} ${a.timePastEs}?`;
+          }
+          break;
+
+        case `past_perfect_continuous`:
+          if (polarity === `affirmative`) {
+            en = `${s.en} had been ${a.ing} ${a.obj} ${a.timePast}.`;
+            es = `${esSubj} ${esHad} estado ${a.esGer} ${a.objEs} ${a.timePastEs}.`;
+          } else if (polarity === `negative`) {
+            en = `${s.en} had not been ${a.ing} ${a.obj} ${a.timePast}.`;
+            es = `${esSubj} no ${esHad} estado ${a.esGer} ${a.objEs} ${a.timePastEs}.`;
+          } else {
+            en = `Had ${sLow} been ${a.ing} ${a.obj} ${a.timePast}?`;
+            es = `¿${esSubj} ${esHad} estado ${a.esGer} ${a.objEs} ${a.timePastEs}?`;
+          }
+          break;
+
+        case `conditional_perfect`:
+          if (polarity === `affirmative`) {
+            en = `${s.en} would have ${a.part} ${a.obj} if there had been time.`;
+            es = `${esSubj} ${esWouldHave} ${a.esPart} ${a.objEs} si hubiera habido tiempo.`;
+          } else if (polarity === `negative`) {
+            en = `${s.en} would not have ${a.part} ${a.obj} without help.`;
+            es = `${esSubj} no ${esWouldHave} ${a.esPart} ${a.objEs} sin ayuda.`;
+          } else {
+            en = `Would ${sLow} have ${a.part} ${a.obj} earlier?`;
+            es = `¿${esSubj} ${esWouldHave} ${a.esPart} ${a.objEs} antes?`;
+          }
+          break;
+
+        case `conditional_perfect_continuous`:
+          if (polarity === `affirmative`) {
+            en = `${s.en} would have been ${a.ing} ${a.obj} all afternoon.`;
+            es = `${esSubj} ${esWouldHave} estado ${a.esGer} ${a.objEs} toda la tarde.`;
+          } else if (polarity === `negative`) {
+            en = `${s.en} would not have been ${a.ing} ${a.obj} so late.`;
+            es = `${esSubj} no ${esWouldHave} estado ${a.esGer} ${a.objEs} tan tarde.`;
+          } else {
+            en = `Would ${sLow} have been ${a.ing} ${a.obj} all afternoon?`;
+            es = `¿${esSubj} ${esWouldHave} estado ${a.esGer} ${a.objEs} toda la tarde?`;
+          }
+          break;
+
+        case `present_simple`:
+          if (polarity === `affirmative`) {
+            const verb = p === `3s` ? a.s3 : a.base;
+            en = `${s.en} ${verb} ${a.obj} ${a.timePres}.`;
+            es = `${esSubj} ${a.esPres[p]} ${a.objEs} ${a.timePresEs}.`;
+          } else if (polarity === `negative`) {
+            en = `${s.en} ${s.doPres} not ${a.base} ${a.obj} ${a.timePres}.`;
+            es = `${esSubj} no ${a.esPres[p]} ${a.objEs} ${a.timePresEs}.`;
+          } else {
+            en = `${capFirst(s.doPres)} ${sLow} ${a.base} ${a.obj} ${a.timePres}?`;
+            es = `¿${esSubj} ${a.esPres[p]} ${a.objEs} ${a.timePresEs}?`;
+          }
+          break;
+
+        case `present_continuous`:
+          if (polarity === `affirmative`) {
+            en = `${s.en} ${s.bePres} ${a.ing} ${a.obj} right now.`;
+            es = `${esSubj} ${esBePres} ${a.esGer} ${a.objEs} ahora mismo.`;
+          } else if (polarity === `negative`) {
+            en = `${s.en} ${s.bePres} not ${a.ing} ${a.obj} right now.`;
+            es = `${esSubj} no ${esBePres} ${a.esGer} ${a.objEs} ahora mismo.`;
+          } else {
+            en = `${capFirst(s.bePres)} ${sLow} ${a.ing} ${a.obj} right now?`;
+            es = `¿${esSubj} ${esBePres} ${a.esGer} ${a.objEs} ahora mismo?`;
+          }
+          break;
+
+        case `present_perfect`:
+          if (polarity === `affirmative`) {
+            en = `${s.en} ${s.havePres} ${a.part} ${a.obj} today.`;
+            es = `${esSubj} ${esHave} ${a.esPart} ${a.objEs} hoy.`;
+          } else if (polarity === `negative`) {
+            en = `${s.en} ${s.havePres} not ${a.part} ${a.obj} yet.`;
+            es = `${esSubj} aún no ${esHave} ${a.esPart} ${a.objEs}.`;
+          } else {
+            en = `${capFirst(s.havePres)} ${sLow} ${a.part} ${a.obj} today?`;
+            es = `¿${esSubj} ${esHave} ${a.esPart} ${a.objEs} hoy?`;
+          }
+          break;
+
+        case `present_perfect_continuous`:
+          if (polarity === `affirmative`) {
+            en = `${s.en} ${s.havePres} been ${a.ing} ${a.obj} ${a.timePres}.`;
+            es = `${esSubj} ${esHave} estado ${a.esGer} ${a.objEs} ${a.timePresEs}.`;
+          } else if (polarity === `negative`) {
+            en = `${s.en} ${s.havePres} not been ${a.ing} ${a.obj} lately.`;
+            es = `${esSubj} no ${esHave} estado ${a.esGer} ${a.objEs} últimamente.`;
+          } else {
+            en = `${capFirst(s.havePres)} ${sLow} been ${a.ing} ${a.obj} all morning?`;
+            es = `¿${esSubj} ${esHave} estado ${a.esGer} ${a.objEs} toda la mañana?`;
+          }
+          break;
+
+        case `conditional_simple`:
+          if (polarity === `affirmative`) {
+            en = `${s.en} would ${a.base} ${a.obj} if it were possible.`;
+            es = `${esSubj} debería ${a.esInf} ${a.objEs} si fuera posible (condicional).`;
+            if (a.base === `practice`) es = `${esSubj} practicaría ${a.objEs} si fuera posible.`;
+            else if (a.base === `study`) es = `${esSubj} estudiaría ${a.objEs} si fuera posible.`;
+            else if (a.base === `prepare`) es = `${esSubj} prepararía ${a.objEs} si fuera posible.`;
+            else if (a.base === `finish`) es = `${esSubj} terminaría ${a.objEs} si fuera posible.`;
+            else if (a.base === `watch`) es = `${esSubj} vería ${a.objEs} si fuera posible.`;
+            else if (a.base === `write`) es = `${esSubj} escribiría ${a.objEs} si fuera posible.`;
+            else if (a.base === `play`) es = `${esSubj} jugaría ${a.objEs} si fuera posible.`;
+            else es = `${esSubj} contaría ${a.objEs} si fuera posible.`;
+          } else if (polarity === `negative`) {
+            en = `${s.en} would not ${a.base} ${a.obj} in that case.`;
+            const condNeg = { practice: `practicaría`, study: `estudiaría`, prepare: `prepararía`, finish: `terminaría`, watch: `vería`, write: `escribiría`, play: `jugaría`, tell: `contaría` }[a.base];
+            es = `${esSubj} no ${condNeg} ${a.objEs} en ese caso.`;
+          } else {
+            en = `Would ${sLow} ${a.base} ${a.obj} with us?`;
+            const condInt = { practice: `practicaría`, study: `estudiaría`, prepare: `prepararía`, finish: `terminaría`, watch: `vería`, write: `escribiría`, play: `jugaría`, tell: `contaría` }[a.base];
+            const condInt2 = p === `1s` ? `${condInt}` : p === `2s` ? `${condInt}s` : p === `1p` ? `${condInt}mos` : p === `3p` ? `${condInt}n` : condInt;
+            es = `¿${esSubj} ${condInt2} ${a.objEs} con nosotros?`;
+          }
+          break;
+
+        case `future_simple`:
+          if (polarity === `affirmative`) {
+            en = `${s.en} will ${a.base} ${a.obj} ${a.timeFut}.`;
+            es = `${esSubj} ${esWillAux} ${a.esInf} ${a.objEs} ${a.timeFutEs}.`;
+          } else if (polarity === `negative`) {
+            en = `${s.en} will not ${a.base} ${a.obj} ${a.timeFut}.`;
+            es = `${esSubj} no ${esWillAux} ${a.esInf} ${a.objEs} ${a.timeFutEs}.`;
+          } else {
+            en = `Will ${sLow} ${a.base} ${a.obj} ${a.timeFut}?`;
+            es = `¿${esSubj} ${esWillAux} ${a.esInf} ${a.objEs} ${a.timeFutEs}?`;
+          }
+          break;
+
+        case `future_going_to`:
+          if (polarity === `affirmative`) {
+            en = `${s.en} ${s.bePres} going to ${a.base} ${a.obj} ${a.timeFut}.`;
+            es = `${esSubj} ${esWillAux} ${a.esInf} ${a.objEs} ${a.timeFutEs}.`;
+          } else if (polarity === `negative`) {
+            en = `${s.en} ${s.bePres} not going to ${a.base} ${a.obj} ${a.timeFut}.`;
+            es = `${esSubj} no ${esWillAux} ${a.esInf} ${a.objEs} ${a.timeFutEs}.`;
+          } else {
+            en = `${capFirst(s.bePres)} ${sLow} going to ${a.base} ${a.obj} ${a.timeFut}?`;
+            es = `¿${esSubj} ${esWillAux} ${a.esInf} ${a.objEs} ${a.timeFutEs}?`;
+          }
+          break;
+
+        case `future_continuous`:
+          if (polarity === `affirmative`) {
+            en = `${s.en} will be ${a.ing} ${a.obj} ${a.timeFut}.`;
+            es = `${esSubj} ${esWillBe} ${a.esGer} ${a.objEs} ${a.timeFutEs}.`;
+          } else if (polarity === `negative`) {
+            en = `${s.en} will not be ${a.ing} ${a.obj} ${a.timeFut}.`;
+            es = `${esSubj} no ${esWillBe} ${a.esGer} ${a.objEs} ${a.timeFutEs}.`;
+          } else {
+            en = `Will ${sLow} be ${a.ing} ${a.obj} ${a.timeFut}?`;
+            es = `¿${esSubj} ${esWillBe} ${a.esGer} ${a.objEs} ${a.timeFutEs}?`;
+          }
+          break;
+
+        case `future_perfect`:
+          if (polarity === `affirmative`) {
+            en = `${s.en} will have ${a.part} ${a.obj} ${a.timeFut}.`;
+            es = `${esSubj} ${esWillHave} ${a.esPart} ${a.objEs} ${a.timeFutEs}.`;
+          } else if (polarity === `negative`) {
+            en = `${s.en} will not have ${a.part} ${a.obj} ${a.timeFut}.`;
+            es = `${esSubj} no ${esWillHave} ${a.esPart} ${a.objEs} ${a.timeFutEs}.`;
+          } else {
+            en = `Will ${sLow} have ${a.part} ${a.obj} ${a.timeFut}?`;
+            es = `¿${esSubj} ${esWillHave} ${a.esPart} ${a.objEs} ${a.timeFutEs}?`;
+          }
+          break;
+
+        case `future_perfect_continuous`:
+          if (polarity === `affirmative`) {
+            en = `${s.en} will have been ${a.ing} ${a.obj} until sunrise.`;
+            es = `${esSubj} ${esWillHave} estado ${a.esGer} ${a.objEs} hasta el amanecer.`;
+          } else if (polarity === `negative`) {
+            en = `${s.en} will not have been ${a.ing} ${a.obj} until midnight.`;
+            es = `${esSubj} no ${esWillHave} estado ${a.esGer} ${a.objEs} hasta la medianoche.`;
+          } else {
+            en = `Will ${sLow} have been ${a.ing} ${a.obj} until sunrise?`;
+            es = `¿${esSubj} ${esWillHave} estado ${a.esGer} ${a.objEs} hasta el amanecer?`;
+          }
+          break;
+      }
+
+      return { en, es, polarity };
+    }
+
+    /* ============================================================
+       3. GENERAL AMERICAN IPA LEXICON & CONVERTER
+       Conventions from American IPA Chart:
+       - /ˈə/ instead of /ʌ/ for stressed schwa (dust /ˈdəst/, Sunday /ˈsənˌdeɪ/)
+       - /ɹ/ instead of /r/ for prevocalic R
+       - /ɝ/ for R-colored vowels (purple /ˈpɝpəl/, turn /ˈtɝn/, nurse /ˈnɝs/)
+       ============================================================ */
+    const IPA_LEXICON = {
+      "i": { ipa: `/ˈaɪ/`, es: `yo` },
+      "you": { ipa: `/ˈju/`, es: `tú / ustedes` },
+      "he": { ipa: `/ˈhi/`, es: `él` },
+      "she": { ipa: `/ˈʃi/`, es: `ella` },
+      "it": { ipa: `/ˈɪt/`, es: `eso / ello` },
+      "we": { ipa: `/ˈwi/`, es: `nosotros` },
+      "they": { ipa: `/ˈðeɪ/`, es: `ellos / ellas` },
+      "my": { ipa: `/ˈmaɪ/`, es: `mi` },
+      "your": { ipa: `/ˈjʊɹ/`, es: `tu` },
+      "her": { ipa: `/ˈhɝ/`, es: `su (de ella)` },
+      "his": { ipa: `/ˈhɪz/`, es: `su (de él)` },
+      "our": { ipa: `/ˈaʊɚ/`, es: `nuestro` },
+      "their": { ipa: `/ˈðɛɹ/`, es: `su (de ellos)` },
+      "a": { ipa: `/ə/`, es: `un / una` },
+      "an": { ipa: `/ən/`, es: `un / una` },
+      "the": { ipa: `/ðə/`, es: `el / la / los / las` },
+      "this": { ipa: `/ˈðɪs/`, es: `este / esto` },
+      "that": { ipa: `/ˈðæt/`, es: `ese / aquel` },
+      "these": { ipa: `/ˈðiz/`, es: `estos` },
+      "those": { ipa: `/ˈðoʊz/`, es: `esos` },
+      "am": { ipa: `/ˈæm/`, es: `soy / estoy` },
+      "is": { ipa: `/ˈɪz/`, es: `es / está` },
+      "are": { ipa: `/ˈɑɹ/`, es: `son / están` },
+      "was": { ipa: `/ˈwəz/`, es: `era / estaba / fue` },
+      "were": { ipa: `/ˈwɝ/`, es: `eran / estaban` },
+      "be": { ipa: `/ˈbi/`, es: `ser / estar` },
+      "been": { ipa: `/ˈbɪn/`, es: `sido / estado` },
+      "being": { ipa: `/ˈbiɪŋ/`, es: `siendo / estando` },
+      "do": { ipa: `/ˈdu/`, es: `hacer (auxiliar)` },
+      "does": { ipa: `/ˈdəz/`, es: `hace (auxiliar 3.ª pers.)` },
+      "did": { ipa: `/ˈdɪd/`, es: `hizo (auxiliar pasado)` },
+      "have": { ipa: `/ˈhæv/`, es: `tener / haber` },
+      "has": { ipa: `/ˈhæz/`, es: `tiene / ha` },
+      "had": { ipa: `/ˈhæd/`, es: `tenía / había` },
+      "will": { ipa: `/ˈwɪl/`, es: `auxiliar de futuro` },
+      "would": { ipa: `/ˈwʊd/`, es: `auxiliar condicional` },
+      "not": { ipa: `/ˈnɑt/`, es: `no` },
+      "going": { ipa: `/ˈɡoʊɪŋ/`, es: `yendo / va a` },
+      "to": { ipa: `/tu/`, es: `a / para` },
+      "in": { ipa: `/ˈɪn/`, es: `en` },
+      "on": { ipa: `/ˈɑn/`, es: `en / sobre` },
+      "at": { ipa: `/ˈæt/`, es: `en / a las` },
+      "by": { ipa: `/ˈbaɪ/`, es: `para / por` },
+      "for": { ipa: `/ˈfɔɹ/`, es: `para / durante` },
+      "with": { ipa: `/ˈwɪθ/`, es: `con` },
+      "without": { ipa: `/wɪˈθaʊt/`, es: `sin` },
+      "if": { ipa: `/ˈɪf/`, es: `si (condicional)` },
+      "when": { ipa: `/ˈwɛn/`, es: `cuando` },
+      "why": { ipa: `/ˈwaɪ/`, es: `por qué` },
+      "before": { ipa: `/bɪˈfɔɹ/`, es: `antes de` },
+      "until": { ipa: `/ənˈtɪl/`, es: `hasta` },
+      "of": { ipa: `/əv/`, es: `de` },
+      "and": { ipa: `/ænd/`, es: `y` },
+      "or": { ipa: `/ɔɹ/`, es: `o` },
+      "there": { ipa: `/ˈðɛɹ/`, es: `allí / haber` },
+      "us": { ipa: `/ˈəs/`, es: `nosotros` },
+      "grandma": { ipa: `/ˈɡɹændˌmɑ/`, es: `abuela` },
+      "family": { ipa: `/ˈfæməli/`, es: `familia` },
+      "gathers": { ipa: `/ˈɡæðɝz/`, es: `se reúne` },
+      "dinner": { ipa: `/ˈdɪnɝ/`, es: `cena` },
+      "every": { ipa: `/ˈɛvɹi/`, es: `cada / todos` },
+      "sunday": { ipa: `/ˈsənˌdeɪ/`, es: `domingo` },
+      "arrives": { ipa: `/əˈɹaɪvz/`, es: `llega` },
+      "first": { ipa: `/ˈfɝst/`, es: `primero` },
+      "fresh": { ipa: `/ˈfɹɛʃ/`, es: `fresco` },
+      "bread": { ipa: `/ˈbɹɛd/`, es: `pan` },
+      "house": { ipa: `/ˈhaʊs/`, es: `casa` },
+      "full": { ipa: `/ˈfʊl/`, es: `lleno` },
+      "warm": { ipa: `/ˈwɔɹm/`, es: `cálido` },
+      "smiles": { ipa: `/ˈsmaɪlz/`, es: `sonrisas` },
+      "tomato": { ipa: `/təˈmeɪtoʊ/`, es: `tomate` },
+      "turn": { ipa: `/ˈtɝn/`, es: `volverse / girar` },
+      "red": { ipa: `/ˈɹɛd/`, es: `rojo` },
+      "today": { ipa: `/təˈdeɪ/`, es: `hoy` },
+      "tells": { ipa: `/ˈtɛlz/`, es: `cuenta / dice` },
+      "tell": { ipa: `/ˈtɛl/`, es: `contar / decir` },
+      "told": { ipa: `/ˈtoʊld/`, es: `contó / contado` },
+      "telling": { ipa: `/ˈtɛlɪŋ/`, es: `contando` },
+      "same": { ipa: `/ˈseɪm/`, es: `mismo` },
+      "joke": { ipa: `/ˈdʒoʊk/`, es: `chiste / broma` },
+      "practice": { ipa: `/ˈpɹæktəs/`, es: `practicar / práctica` },
+      "practices": { ipa: `/ˈpɹæktəsəz/`, es: `practica` },
+      "practiced": { ipa: `/ˈpɹæktəst/`, es: `practicó / practicado` },
+      "practicing": { ipa: `/ˈpɹæktəsɪŋ/`, es: `practicando` },
+      "english": { ipa: `/ˈɪŋɡlɪʃ/`, es: `inglés` },
+      "pronunciation": { ipa: `/pɹəˌnənsiˈeɪʃən/`, es: `pronunciación` },
+      "study": { ipa: `/ˈstədi/`, es: `estudiar` },
+      "studies": { ipa: `/ˈstədiz/`, es: `estudia` },
+      "studied": { ipa: `/ˈstədid/`, es: `estudió / estudiado` },
+      "studying": { ipa: `/ˈstədiɪŋ/`, es: `estudiando` },
+      "verbs": { ipa: `/ˈvɝbz/`, es: `verbos` },
+      "prepare": { ipa: `/pɹɪˈpɛɹ/`, es: `preparar` },
+      "prepares": { ipa: `/pɹɪˈpɛɹz/`, es: `prepara` },
+      "prepared": { ipa: `/pɹɪˈpɛɹd/`, es: `preparó / preparado` },
+      "preparing": { ipa: `/pɹɪˈpɛɹɪŋ/`, es: `preparando` },
+      "finish": { ipa: `/ˈfɪnɪʃ/`, es: `terminar` },
+      "finishes": { ipa: `/ˈfɪnɪʃəz/`, es: `termina` },
+      "finished": { ipa: `/ˈfɪnɪʃt/`, es: `terminó / terminado` },
+      "finishing": { ipa: `/ˈfɪnɪʃɪŋ/`, es: `terminando` },
+      "homework": { ipa: `/ˈhoʊmˌwɝk/`, es: `tarea` },
+      "watch": { ipa: `/ˈwɑtʃ/`, es: `ver / mirar` },
+      "watches": { ipa: `/ˈwɑtʃəz/`, es: `ve / mira` },
+      "watched": { ipa: `/ˈwɑtʃt/`, es: `vio / visto` },
+      "watching": { ipa: `/ˈwɑtʃɪŋ/`, es: `viendo` },
+      "new": { ipa: `/ˈnu/`, es: `nuevo / nueva` },
+      "movie": { ipa: `/ˈmuvi/`, es: `película` },
+      "write": { ipa: `/ˈɹaɪt/`, es: `escribir` },
+      "writes": { ipa: `/ˈɹaɪts/`, es: `escribe` },
+      "wrote": { ipa: `/ˈɹoʊt/`, es: `escribió` },
+      "written": { ipa: `/ˈɹɪtən/`, es: `escrito` },
+      "writing": { ipa: `/ˈɹaɪtɪŋ/`, es: `escribiendo` },
+      "short": { ipa: `/ˈʃɔɹt/`, es: `corto / cortos` },
+      "poems": { ipa: `/ˈpoʊəmz/`, es: `poemas` },
+      "play": { ipa: `/ˈpleɪ/`, es: `jugar` },
+      "plays": { ipa: `/ˈpleɪz/`, es: `juega` },
+      "played": { ipa: `/ˈpleɪd/`, es: `jugó / jugado` },
+      "playing": { ipa: `/ˈpleɪɪŋ/`, es: `jugando` },
+      "football": { ipa: `/ˈfʊtˌbɔl/`, es: `fútbol` },
+      "outside": { ipa: `/ˌaʊtˈsaɪd/`, es: `afuera` },
+      "yesterday": { ipa: `/ˈjɛstɝˌdeɪ/`, es: `ayer` },
+      "morning": { ipa: `/ˈmɔɹnɪŋ/`, es: `mañana` },
+      "last": { ipa: `/ˈlæst/`, es: `pasado / último` },
+      "night": { ipa: `/ˈnaɪt/`, es: `noche` },
+      "day": { ipa: `/ˈdeɪ/`, es: `día` },
+      "tomorrow": { ipa: `/təˈmɑɹoʊ/`, es: `mañana` },
+      "next": { ipa: `/ˈnɛkst/`, es: `próximo` },
+      "week": { ipa: `/ˈwik/`, es: `semana` },
+      "year": { ipa: `/ˈjɪɹ/`, es: `año` },
+      "evening": { ipa: `/ˈivnɪŋ/`, es: `tarde / noche` },
+      "out": { ipa: `/ˈaʊt/`, es: `afuera / salir` },
+      "went": { ipa: `/ˈwɛnt/`, es: `fue / fueron` },
+      "on": { ipa: `/ˈɑn/`, es: `en / sobre` },
+      "time": { ipa: `/ˈtaɪm/`, es: `tiempo / hora` },
+      "eight": { ipa: `/ˈeɪt/`, es: `ocho` },
+      "weekend": { ipa: `/ˈwikˌɛnd/`, es: `fin de semana` },
+      "all": { ipa: `/ˈɔl/`, es: `todo / toda` },
+      "summer": { ipa: `/ˈsəmɝ/`, es: `verano` },
+      "notebook": { ipa: `/ˈnoʊtˌbʊk/`, es: `cuaderno` },
+      "started": { ipa: `/ˈstɑɹtəd/`, es: `empezó` },
+      "rain": { ipa: `/ˈɹeɪn/`, es: `lluvia / llover` },
+      "two": { ipa: `/ˈtu/`, es: `dos` },
+      "hours": { ipa: `/ˈaʊɝz/`, es: `horas` },
+      "party": { ipa: `/ˈpɑɹti/`, es: `fiesta` },
+      "right": { ipa: `/ˈɹaɪt/`, es: `justo / correcto` },
+      "now": { ipa: `/ˈnaʊ/`, es: `ahora` },
+      "yet": { ipa: `/ˈjɛt/`, es: `todavía / aún` },
+      "lately": { ipa: `/ˈleɪtli/`, es: `últimamente` },
+      "possible": { ipa: `/ˈpɑsəbəl/`, es: `posible` },
+      "case": { ipa: `/ˈkeɪs/`, es: `caso` },
+      "later": { ipa: `/ˈleɪtɝ/`, es: `más tarde` },
+      "tonight": { ipa: `/təˈnaɪt/`, es: `esta noche` },
+      "sunrise": { ipa: `/ˈsənˌɹaɪz/`, es: `amanecer` },
+      "midnight": { ipa: `/ˈmɪdˌnaɪt/`, es: `medianoche` },
+      "afternoon": { ipa: `/ˌæftɝˈnun/`, es: `tarde` },
+      "late": { ipa: `/ˈleɪt/`, es: `tarde` },
+      "so": { ipa: `/ˈsoʊ/`, es: `tan / así que` },
+      "help": { ipa: `/ˈhɛlp/`, es: `ayuda` },
+      "earlier": { ipa: `/ˈɝliɝ/`, es: `más temprano / antes` },
+      "someone": { ipa: `/ˈsəmˌwən/`, es: `alguien` },
+      "awesome": { ipa: `/ˈɔsəm/`, es: `increíble` },
+      "dust": { ipa: `/ˈdəst/`, es: `polvo` },
+      "purple": { ipa: `/ˈpɝpəl/`, es: `morado` },
+      "nurse": { ipa: `/ˈnɝs/`, es: `enfermera` },
+      "brother": { ipa: `/ˈbɹəðɝ/`, es: `hermano` },
+      "cookies": { ipa: `/ˈkʊkiz/`, es: `galletas` },
+      "eating": { ipa: `/ˈitɪŋ/`, es: `comiendo` },
+      "teacher": { ipa: `/ˈtitʃɝ/`, es: `profesor / profesora` },
+      "water": { ipa: `/ˈwɔtɝ/`, es: `agua` },
+      "coffee": { ipa: `/ˈkɔfi/`, es: `café` },
+      "book": { ipa: `/ˈbʊk/`, es: `libro` },
+      "music": { ipa: `/ˈmjuzɪk/`, es: `música` },
+      "speak": { ipa: `/ˈspik/`, es: `hablar` },
+      "learn": { ipa: `/ˈlɝn/`, es: `aprender` },
+      "learning": { ipa: `/ˈlɝnɪŋ/`, es: `aprendiendo` },
+      "good": { ipa: `/ˈɡʊd/`, es: `bueno / bien` },
+      "happy": { ipa: `/ˈhæpi/`, es: `feliz` },
+      "work": { ipa: `/ˈwɝk/`, es: `trabajar / trabajo` },
+      "home": { ipa: `/ˈhoʊm/`, es: `casa / hogar` },
+      "school": { ipa: `/ˈskul/`, es: `escuela` },
+      "friend": { ipa: `/ˈfɹɛnd/`, es: `amigo / amiga` },
+      "friends": { ipa: `/ˈfɹɛndz/`, es: `amigos` },
+      "world": { ipa: `/ˈwɝld/`, es: `mundo` },
+      "love": { ipa: `/ˈləv/`, es: `amar / amor` },
+      "sun": { ipa: `/ˈsən/`, es: `sol` },
+      "run": { ipa: `/ˈɹən/`, es: `correr` },
+      "cup": { ipa: `/ˈkəp/`, es: `taza` },
+      "but": { ipa: `/ˈbət/`, es: `pero` },
+      "just": { ipa: `/ˈdʒəst/`, es: `solo / justo` },
+      "much": { ipa: `/ˈmətʃ/`, es: `mucho` },
+      "come": { ipa: `/ˈkəm/`, es: `venir` }
+    };
+
+    const PHONEME_CUES = {
+      "ˈə": `Schwa acentuada (American IPA: reemplaza a /ʌ/, como en "dust" o "sun")`,
+      "ə": `Schwa átona (vocal relajada, como en "about" o "tomato")`,
+      "ɹ": `R americana prevocálica (lengua hacia atrás sin tocar el paladar)`,
+      "ɝ": `Vocal R-coloreada (como en "purple", "nurse", "turn")`,
+      "i": `Vocal larga tensa ("sheep", "see")`,
+      "ɪ": `Vocal corta relajada ("ship", "it")`,
+      "eɪ": `Diptongo ("day", "same")`,
+      "ɛ": `E abierta ("red", "bread")`,
+      "æ": `A frontal abierta ("cat", "grandma")`,
+      "ɑ": `A posterior abierta ("watch", "not")`,
+      "ɔ": `O abierta ("warm", "all")`,
+      "oʊ": `Diptongo ("joke", "tomato")`,
+      "ʊ": `U corta relajada ("full", "book")`,
+      "u": `U larga tensa ("new", "movie")`,
+      "aɪ": `Diptongo ("I", "smile")`,
+      "aʊ": `Diptongo ("house", "now")`,
+      "ɔɪ": `Diptongo ("boy", "voice")`,
+      "θ": `TH sorda (lengua entre dientes sin vibrar: "with", "think")`,
+      "ð": `TH sonora (lengua entre dientes vibrando: "the", "this", "they")`,
+      "ʃ": `SH sorda ("fresh", "short", "she")`,
+      "ʒ": `ZH sonora ("measure", "vision")`,
+      "tʃ": `CH africada ("watch", "chicken")`,
+      "dʒ": `J / G suave ("joke", "giraffe")`,
+      "ŋ": `NG nasal velar ("morning", "english")`,
+      "j": `Y palatal ("you", "yes")`,
+      "w": `W bilabial ("warm", "we")`,
+      "p": `P oclusiva aspirada ("practice", "pig")`,
+      "b": `B sonora ("bread", "bear")`,
+      "t": `T alveolar ("tomato", "tiger")`,
+      "d": `D alveolar sonora ("dinner", "dog")`,
+      "k": `K velar ("cookies", "cat")`,
+      "ɡ": `G velar sonora ("grandma", "goat")`,
+      "f": `F labiodental ("fresh", "fish")`,
+      "v": `V labiodental vibrante ("verbs", "vulture")`,
+      "s": `S sorda ("sunday", "snake")`,
+      "z": `Z vibrante ("smiles", "zebra")`,
+      "h": `H aspirada suave ("house", "horse")`,
+      "l": `L lateral ("last", "lion")`,
+      "m": `M bilabial ("morning", "monkey")`,
+      "n": `N alveolar ("night", "newt")`
+    };
+
+    function ruleBasedIpa(rawWord) {
+      const w = rawWord.toLowerCase().replace(/[^a-z]/g, ``);
+      if (!w) return `/—/`;
+      if (IPA_LEXICON[w]) return IPA_LEXICON[w].ipa;
+
+      // Simple American G2P rules with /ˈə/, /ɹ/, /ɝ/
+      let s = w;
+      s = s.replace(/tion$/g, `ʃən`);
+      s = s.replace(/sion$/g, `ʒən`);
+      s = s.replace(/igh/g, `aɪ`);
+      s = s.replace(/ough/g, `oʊ`);
+      s = s.replace(/sh/g, `ʃ`);
+      s = s.replace(/ch/g, `tʃ`);
+      s = s.replace(/th/g, `θ`);
+      s = s.replace(/ng/g, `ŋ`);
+      s = s.replace(/ph/g, `f`);
+      s = s.replace(/qu/g, `kw`);
+      s = s.replace(/ee|ea/g, `i`);
+      s = s.replace(/oo/g, `u`);
+      s = s.replace(/ai|ay/g, `eɪ`);
+      s = s.replace(/oa/g, `oʊ`);
+      s = s.replace(/ou|ow/g, `aʊ`);
+      s = s.replace(/oi|oy/g, `ɔɪ`);
+      s = s.replace(/er|ir|ur/g, `ɝ`);
+      s = s.replace(/ar/g, `ɑɹ`);
+      s = s.replace(/or/g, `ɔɹ`);
+      s = s.replace(/ing$/g, `ɪŋ`);
+      s = s.replace(/ed$/g, `d`);
+      s = s.replace(/e$/g, ``);
+      s = s.replace(/c([eiy])/g, `s$1`);
+      s = s.replace(/c/g, `k`);
+      s = s.replace(/g([eiy])/g, `dʒ$1`);
+      s = s.replace(/g/g, `ɡ`);
+      s = s.replace(/r/g, `ɹ`);
+      s = s.replace(/y$/g, `i`);
+      s = s.replace(/^y/g, `j`);
+      s = s.replace(/a/g, `æ`);
+      s = s.replace(/e/g, `ɛ`);
+      s = s.replace(/i/g, `ɪ`);
+      s = s.replace(/o/g, `ɑ`);
+      s = s.replace(/u/g, `ə`);
+      return `/ˈ${s}/`;
+    }
+
+    function lookupWordInfo(rawWord) {
+      const clean = rawWord.toLowerCase().replace(/[^a-z']/g, ``);
+      const entry = IPA_LEXICON[clean];
+      if (entry) {
+        return { word: rawWord, clean, ipa: entry.ipa, es: entry.es };
+      }
+      // Handle basic contractions or -s/-ed/-ing suffixes
+      if (clean.endsWith(`s`) && IPA_LEXICON[clean.slice(0, -1)]) {
+        const base = IPA_LEXICON[clean.slice(0, -1)];
+        return { word: rawWord, clean, ipa: base.ipa.replace(/\/$/, `z/`), es: `${base.es} (plural / 3.ª pers.)` };
+      }
+      return {
+        word: rawWord,
+        clean,
+        ipa: ruleBasedIpa(clean),
+        es: `Término en contexto (traducción general en el recuadro de la frase)`
+      };
+    }
+
+    function autoTranslateCustom(text) {
+      const words = text.split(/\s+/).filter(Boolean);
+      const translated = words.map(w => {
+        const clean = w.toLowerCase().replace(/[^a-z]/g, ``);
+        if (IPA_LEXICON[clean]) {
+          return IPA_LEXICON[clean].es.split(`/`)[0].trim();
+        }
+        return w;
+      });
+      return `${translated.join(` `)} (traducción aproximada palabra por palabra)`;
+    }
+
+    function extractPhonemeTokens(ipaStr) {
+      const raw = ipaStr.replace(/[\/ˌ]/g, ``);
+      const multi = [`ˈə`, `eɪ`, `oʊ`, `aɪ`, `aʊ`, `ɔɪ`, `tʃ`, `dʒ`];
+      const out = [];
+      let i = 0;
+      while (i < raw.length) {
+        if (raw[i] === `ˈ`) {
+          if (raw.slice(i, i + 2) === `ˈə`) {
+            out.push(`ˈə`);
+            i += 2;
+            continue;
+          }
+          i += 1;
+          continue;
+        }
+        const two = raw.slice(i, i + 2);
+        if (multi.includes(two)) {
+          out.push(two);
+          i += 2;
+        } else {
+          out.push(raw[i]);
+          i += 1;
+        }
+      }
+      return out.filter((sym, idx, arr) => sym && arr.indexOf(sym) === idx);
+    }
+
+    /* ============================================================
+       4. APP STATE & PERSISTENCE (notebookAppApi)
+       ============================================================ */
+    const APP_STATE = {
+      inputMode: `ai`,
+      tenseId: `present_simple`,
+      polarity: `mixed`,
+      lengthMode: `sentence`,
+      currentText: `My family gathers for dinner every Sunday.`,
+      currentTranslation: `Mi familia se reúne para cenar cada domingo.`,
+      currentBadge: `Afirmativo · Presente simple`,
+      showInlineIpa: true,
+      showTranslation: true,
+      speechRate: 0.9,
+      shadowLoop: false,
+      selectedWordIdx: 0,
+      evaluations: [], // [{ status: 'ok'|'warn'|'miss', heard: '' }]
+      spokenTranscript: ``,
+      dailySeconds: 0,
+      lastPracticeDate: `2026-12-29`,
+      phrasesCompleted: 0,
+      streakDays: 0,
+      timerRunning: false
+    };
+
+    const DAILY_GOAL_SECONDS = 600; // 10 minutes
+    let timerInterval = null;
+    let recognition = null;
+    let isRecording = false;
+    let audioCtx = null;
+    let micStream = null;
+    let analyser = null;
+    let levelAnimId = null;
+
+    function getTodayISO() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, `0`)}-${String(d.getDate()).padStart(2, `0`)}`;
+    }
+
+    async function persistState() {
+      if (!window.notebookAppApi) return;
+      try {
+        await window.notebookAppApi.setAppState({
+          tenseId: APP_STATE.tenseId,
+          polarity: APP_STATE.polarity,
+          lengthMode: APP_STATE.lengthMode,
+          currentText: APP_STATE.currentText,
+          currentTranslation: APP_STATE.currentTranslation,
+          currentBadge: APP_STATE.currentBadge,
+          speechRate: APP_STATE.speechRate,
+          dailySeconds: APP_STATE.dailySeconds,
+          lastPracticeDate: APP_STATE.lastPracticeDate,
+          phrasesCompleted: APP_STATE.phrasesCompleted,
+          streakDays: APP_STATE.streakDays
+        });
+      } catch (e) {
+        // Ignore transient save errors
+      }
+    }
+
+    async function loadSavedState() {
+      if (!window.notebookAppApi) return;
+      try {
+        const saved = await window.notebookAppApi.getAppState();
+        if (saved && typeof saved === `object`) {
+          const today = getTodayISO();
+          if (saved.tenseId && TENSES[saved.tenseId]) APP_STATE.tenseId = saved.tenseId;
+          if (saved.polarity) APP_STATE.polarity = saved.polarity;
+          if (saved.lengthMode) APP_STATE.lengthMode = saved.lengthMode;
+          if (saved.currentText) APP_STATE.currentText = saved.currentText;
+          if (saved.currentTranslation) APP_STATE.currentTranslation = saved.currentTranslation;
+          if (saved.currentBadge) APP_STATE.currentBadge = saved.currentBadge;
+          if (typeof saved.speechRate === `number`) APP_STATE.speechRate = saved.speechRate;
+          if (typeof saved.phrasesCompleted === `number`) APP_STATE.phrasesCompleted = saved.phrasesCompleted;
+          if (typeof saved.streakDays === `number`) APP_STATE.streakDays = saved.streakDays;
+          if (saved.lastPracticeDate === today && typeof saved.dailySeconds === `number`) {
+            APP_STATE.dailySeconds = saved.dailySeconds;
+          } else {
+            APP_STATE.dailySeconds = 0;
+            APP_STATE.lastPracticeDate = today;
+          }
+        }
+      } catch (e) {
+        // Start with defaults
+      }
+    }
+
+    /* ============================================================
+       5. UI RENDERING FUNCTIONS
+       ============================================================ */
+    function formatMMSS(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, `0`)}:${String(s).padStart(2, `0`)}`;
+    }
+
+    function updateKPIs() {
+      const timeVal = document.getElementById(`kpi-time-val`);
+      const fill = document.getElementById(`daily-progress-fill`);
+      const goalChip = document.getElementById(`kpi-goal-chip`);
+      const timeCard = document.getElementById(`kpi-card-time`);
+      const timeSub = document.getElementById(`kpi-time-sub`);
+      const phrasesVal = document.getElementById(`kpi-phrases-val`);
+      const streakChip = document.getElementById(`kpi-streak-chip`);
+      const tenseSub = document.getElementById(`kpi-tense-sub`);
+
+      const pct = Math.min(100, Math.round((APP_STATE.dailySeconds / DAILY_GOAL_SECONDS) * 100));
+      if (timeVal) timeVal.textContent = `${formatMMSS(APP_STATE.dailySeconds)} / 10:00`;
+      if (fill) {
+        fill.style.width = `${pct}%`;
+        fill.classList.toggle(`goal-met`, APP_STATE.dailySeconds >= DAILY_GOAL_SECONDS);
+      }
+      if (APP_STATE.dailySeconds >= DAILY_GOAL_SECONDS) {
+        if (goalChip) {
+          goalChip.textContent = `Meta diaria cumplida`;
+          goalChip.dataset.status = ``;
+        }
+        if (timeCard) timeCard.dataset.status = `ok`;
+        if (timeSub) {
+          timeSub.textContent = `Completaste al menos 10 minutos hoy.`;
+          timeSub.classList.add(`is-ok`);
+        }
+      } else {
+        const remMin = Math.ceil((DAILY_GOAL_SECONDS - APP_STATE.dailySeconds) / 60);
+        if (goalChip) {
+          goalChip.textContent = `${pct}% completado`;
+          goalChip.dataset.status = `info`;
+        }
+        if (timeCard) timeCard.dataset.status = `info`;
+        if (timeSub) {
+          timeSub.textContent = APP_STATE.timerRunning ? `Cronómetro activo · Faltan ${remMin} min` : `Faltan ${remMin} min para tu meta diaria.`;
+          timeSub.classList.remove(`is-ok`);
+        }
+      }
+
+      if (phrasesVal) phrasesVal.textContent = `${APP_STATE.phrasesCompleted} ${APP_STATE.phrasesCompleted === 1 ? `frase` : `frases`}`;
+      if (streakChip) streakChip.textContent = `Racha: ${APP_STATE.streakDays} ${APP_STATE.streakDays === 1 ? `día` : `días`}`;
+      const tenseObj = TENSES[APP_STATE.tenseId];
+      if (tenseSub && tenseObj) tenseSub.textContent = `Tiempo activo: ${tenseObj.name}`;
+    }
+
+    function renderGrammarCallout() {
+      const t = TENSES[APP_STATE.tenseId];
+      if (!t) return;
+      const nameEl = document.getElementById(`grammar-tense-name`);
+      const catEl = document.getElementById(`grammar-category-chip`);
+      const usageEl = document.getElementById(`grammar-usage`);
+      const formEl = document.getElementById(`grammar-formulas`);
+
+      if (nameEl) nameEl.textContent = t.name;
+      if (catEl) catEl.textContent = t.category;
+      if (usageEl) usageEl.textContent = t.usage;
+      if (formEl) {
+        formEl.innerHTML = `
+          <div class="formula-item"><strong>Afirmativo:</strong> ${t.aff}</div>
+          <div class="formula-item"><strong>Negativo:</strong> ${t.neg}</div>
+          <div class="formula-item"><strong>Interrogativo:</strong> ${t.int}</div>
+        `;
+      }
+    }
+
+    function getTokens() {
+      return APP_STATE.currentText.trim().split(/\s+/).filter(Boolean);
+    }
+
+    function renderStage() {
+      const container = document.getElementById(`word-tokens-container`);
+      const fullIpaEl = document.getElementById(`full-ipa-line`);
+      const transBox = document.getElementById(`translation-box`);
+      const transText = document.getElementById(`translation-es-text`);
+      const badgeEl = document.getElementById(`stage-mode-badge`);
+
+      const tokens = getTokens();
+      if (badgeEl) badgeEl.textContent = `${APP_STATE.currentBadge} · Haz clic en cualquier palabra`;
+
+      if (container) {
+        container.innerHTML = ``;
+        const fullIpaArr = [];
+        tokens.forEach((tok, idx) => {
+          const info = lookupWordInfo(tok);
+          fullIpaArr.push(info.ipa.replace(/\//g, ``));
+
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `word-btn`;
+          btn.dataset.idx = String(idx);
+          if (idx === APP_STATE.selectedWordIdx) btn.classList.add(`is-selected`);
+
+          const ev = APP_STATE.evaluations[idx];
+          if (ev) {
+            if (ev.status === `ok`) btn.classList.add(`eval-ok`);
+            else if (ev.status === `warn`) btn.classList.add(`eval-warn`);
+            else if (ev.status === `miss`) btn.classList.add(`eval-miss`);
+          }
+
+          btn.onclick = function () { selectWord(idx); };
+
+          const wordSpan = document.createElement(`span`);
+          wordSpan.textContent = tok;
+          btn.appendChild(wordSpan);
+
+          if (APP_STATE.showInlineIpa) {
+            const ipaSpan = document.createElement(`span`);
+            ipaSpan.className = `word-sub-ipa`;
+            ipaSpan.textContent = info.ipa;
+            btn.appendChild(ipaSpan);
+          }
+
+          container.appendChild(btn);
+        });
+
+        if (fullIpaEl) {
+          fullIpaEl.textContent = `/${fullIpaArr.join(` `)}/`;
+        }
+      }
+
+      if (transBox) transBox.style.display = APP_STATE.showTranslation ? `flex` : `none`;
+      if (transText) transText.textContent = APP_STATE.currentTranslation;
+
+      renderInspector();
+    }
+
+    function renderInspector() {
+      const tokens = getTokens();
+      const idx = Math.min(Math.max(0, APP_STATE.selectedWordIdx), Math.max(0, tokens.length - 1));
+      const word = tokens[idx] || ``;
+      const info = lookupWordInfo(word);
+
+      const wordEl = document.getElementById(`insp-word`);
+      const ipaEl = document.getElementById(`insp-ipa`);
+      const esEl = document.getElementById(`insp-spanish`);
+      const phList = document.getElementById(`insp-phonemes`);
+      const posChip = document.getElementById(`inspector-pos-chip`);
+
+      if (wordEl) wordEl.textContent = word || `—`;
+      if (ipaEl) ipaEl.textContent = info.ipa;
+      if (esEl) esEl.textContent = info.es;
+      if (posChip) {
+        const ev = APP_STATE.evaluations[idx];
+        if (ev && ev.status === `ok`) {
+          posChip.textContent = `Bien pronunciada`;
+          posChip.dataset.status = ``;
+        } else if (ev && ev.status === `warn`) {
+          posChip.textContent = `Cerca (${ev.heard || `revisar`})`;
+          posChip.dataset.status = `warn`;
+        } else if (ev && ev.status === `miss`) {
+          posChip.textContent = `Practicar (${ev.heard || `omitida`})`;
+          posChip.dataset.status = `alert`;
+        } else {
+          posChip.textContent = `Palabra ${idx + 1} de ${tokens.length}`;
+          posChip.dataset.status = `info`;
+        }
+      }
+
+      if (phList) {
+        phList.innerHTML = ``;
+        const phonemes = extractPhonemeTokens(info.ipa);
+        phonemes.forEach(sym => {
+          const card = document.createElement(`div`);
+          card.className = `phoneme-card`;
+          const sEl = document.createElement(`span`);
+          sEl.className = `phoneme-sym`;
+          sEl.textContent = `/${sym}/`;
+          const cEl = document.createElement(`span`);
+          cEl.className = `phoneme-cue`;
+          cEl.textContent = PHONEME_CUES[sym] || `Sonido consonántico o vocálico del inglés americano`;
+          card.appendChild(sEl);
+          card.appendChild(cEl);
+          phList.appendChild(card);
+        });
+      }
+    }
+
+    function showStageMessage(msg, isError) {
+      const el = document.getElementById(`stage-message`);
+      if (!el) return;
+      if (!msg) {
+        el.classList.remove(`is-visible`, `is-error`);
+        el.textContent = ``;
+        return;
+      }
+      el.textContent = msg;
+      el.classList.add(`is-visible`);
+      el.classList.toggle(`is-error`, Boolean(isError));
+    }
+
+    /* ============================================================
+       6. INTERACTION HANDLERS (HOISTED FUNCTIONS)
+       ============================================================ */
+    function switchInputMode(mode) {
+      APP_STATE.inputMode = mode;
+      const tabAi = document.getElementById(`tab-ai`);
+      const tabCustom = document.getElementById(`tab-custom`);
+      const panAi = document.getElementById(`panel-ai-controls`);
+      const panCustom = document.getElementById(`panel-custom-controls`);
+
+      if (tabAi) tabAi.setAttribute(`aria-selected`, mode === `ai` ? `true` : `false`);
+      if (tabCustom) tabCustom.setAttribute(`aria-selected`, mode === `custom` ? `true` : `false`);
+      if (panAi) panAi.style.display = mode === `ai` ? `block` : `none`;
+      if (panCustom) panCustom.style.display = mode === `custom` ? `block` : `none`;
+      showStageMessage(``, false);
+    }
+
+    function onTenseChange() {
+      const sel = document.getElementById(`select-tense`);
+      if (sel) APP_STATE.tenseId = sel.value;
+      renderGrammarCallout();
+      generatePracticeText();
+    }
+
+    function generatePracticeText() {
+      const tenseSel = document.getElementById(`select-tense`);
+      const polSel = document.getElementById(`select-polarity`);
+      const lenSel = document.getElementById(`select-length`);
+
+      if (tenseSel) APP_STATE.tenseId = tenseSel.value;
+      if (polSel) APP_STATE.polarity = polSel.value;
+      if (lenSel) APP_STATE.lengthMode = lenSel.value;
+
+      const polList = APP_STATE.polarity === `mixed` ? [`affirmative`, `negative`, `interrogative`] : [APP_STATE.polarity];
+      const count = APP_STATE.lengthMode === `paragraph` ? 3 : 1;
+
+      const enParts = [];
+      const esParts = [];
+      const usedLabels = [];
+
+      for (let i = 0; i < count; i++) {
+        const pol = polList[Math.floor(Math.random() * polList.length)];
+        const sIdx = Math.floor(Math.random() * SUBJECTS.length);
+        const aIdx = Math.floor(Math.random() * ACTIONS.length);
+        const built = buildSentence(APP_STATE.tenseId, pol, sIdx, aIdx);
+        enParts.push(built.en);
+        esParts.push(built.es);
+        const polLabel = pol === `affirmative` ? `Afirmativo` : pol === `negative` ? `Negativo` : `Interrogativo`;
+        if (!usedLabels.includes(polLabel)) usedLabels.push(polLabel);
+      }
+
+      APP_STATE.currentText = enParts.join(` `);
+      APP_STATE.currentTranslation = esParts.join(` `);
+      APP_STATE.currentBadge = `${usedLabels.join(` / `)} · ${TENSES[APP_STATE.tenseId].name}`;
+      APP_STATE.selectedWordIdx = 0;
+      APP_STATE.evaluations = [];
+      APP_STATE.spokenTranscript = ``;
+
+      resetEvalReadout();
+      renderStage();
+      updateKPIs();
+      persistState();
+    }
+
+    function loadSourceSample() {
+      APP_STATE.tenseId = `present_simple`;
+      const tenseSel = document.getElementById(`select-tense`);
+      if (tenseSel) tenseSel.value = `present_simple`;
+      renderGrammarCallout();
+
+      APP_STATE.currentText = `My family gathers for dinner every Sunday. My grandma arrives first with fresh bread. The house is full of warm smiles.`;
+      APP_STATE.currentTranslation = `Mi familia se reúne para cenar todos los domingos. Mi abuela llega primero con pan fresco. La casa está llena de sonrisas cálidas.`;
+      APP_STATE.currentBadge = `Texto familiar · Presente simple`;
+      APP_STATE.selectedWordIdx = 0;
+      APP_STATE.evaluations = [];
+      resetEvalReadout();
+      renderStage();
+      updateKPIs();
+      persistState();
+    }
+
+    function applyCustomText() {
+      const enInput = document.getElementById(`custom-english-input`);
+      const esInput = document.getElementById(`custom-spanish-input`);
+      const rawEn = enInput ? enInput.value.trim() : ``;
+
+      if (!rawEn || rawEn.length < 2) {
+        showStageMessage(`Escribe al menos una frase en inglés antes de cargarla.`, true);
+        return;
+      }
+      showStageMessage(``, false);
+
+      const rawEs = esInput ? esInput.value.trim() : ``;
+      APP_STATE.currentText = rawEn;
+      APP_STATE.currentTranslation = rawEs || autoTranslateCustom(rawEn);
+      APP_STATE.currentBadge = `Texto personalizado`;
+      APP_STATE.selectedWordIdx = 0;
+      APP_STATE.evaluations = [];
+      resetEvalReadout();
+      renderStage();
+      persistState();
+    }
+
+    function insertCustomPreset() {
+      const enInput = document.getElementById(`custom-english-input`);
+      const esInput = document.getElementById(`custom-spanish-input`);
+      if (enInput) enInput.value = `Why did the tomato turn red today? My grandma tells the same joke every Sunday.`;
+      if (esInput) esInput.value = `¿Por qué se puso rojo el tomate hoy? Mi abuela cuenta el mismo chiste todos los domingos.`;
+      applyCustomText();
+    }
+
+    function selectWord(idx) {
+      APP_STATE.selectedWordIdx = idx;
+      renderStage();
+      speakSelectedWord(APP_STATE.speechRate);
+    }
+
+    function toggleInlineIpa() {
+      APP_STATE.showInlineIpa = !APP_STATE.showInlineIpa;
+      const btn = document.getElementById(`btn-toggle-ipa`);
+      if (btn) btn.setAttribute(`aria-pressed`, String(APP_STATE.showInlineIpa));
+      renderStage();
+    }
+
+    function toggleTranslationView() {
+      APP_STATE.showTranslation = !APP_STATE.showTranslation;
+      const btn = document.getElementById(`btn-toggle-trans`);
+      if (btn) btn.setAttribute(`aria-pressed`, String(APP_STATE.showTranslation));
+      renderStage();
+    }
+
+    /* ============================================================
+       7. SPEECH SYNTHESIS (ENGLISH DICTATION)
+       ============================================================ */
+    function getAmericanVoice() {
+      if (!(`speechSynthesis` in window)) return null;
+      const voices = window.speechSynthesis.getVoices();
+      return (
+        voices.find(v => v.lang === `en-US` && v.name.toLowerCase().includes(`natural`)) ||
+        voices.find(v => v.lang === `en-US`) ||
+        voices.find(v => v.lang.startsWith(`en`)) ||
+        null
+      );
+    }
+
+    function setSpeechRate(rate) {
+      APP_STATE.speechRate = rate;
+      document.querySelectorAll(`.speed-group .pill-toggle`).forEach(b => {
+        b.setAttribute(`aria-pressed`, b.dataset.speed === String(rate) ? `true` : `false`);
+      });
+      persistState();
+    }
+
+    function toggleShadowLoop() {
+      APP_STATE.shadowLoop = !APP_STATE.shadowLoop;
+      const btn = document.getElementById(`btn-shadow-loop`);
+      if (btn) btn.setAttribute(`aria-pressed`, String(APP_STATE.shadowLoop));
+    }
+
+    function highlightSpeakingWord(charIndex) {
+      const text = APP_STATE.currentText;
+      const prefix = text.slice(0, charIndex);
+      const wordIdx = prefix.trim() ? prefix.trim().split(/\s+/).length : 0;
+      document.querySelectorAll(`.word-btn`).forEach((b, idx) => {
+        b.classList.toggle(`is-speaking`, idx === wordIdx);
+      });
+    }
+
+    function clearSpeakingHighlights() {
+      document.querySelectorAll(`.word-btn`).forEach(b => b.classList.remove(`is-speaking`));
+    }
+
+    function speakTextString(text, rate, repeatCount) {
+      if (!(`speechSynthesis` in window)) {
+        showStageMessage(`Tu navegador no admite síntesis de voz (SpeechSynthesis). Puedes practicar leyendo la transcripción IPA.`, true);
+        return;
+      }
+      startDailyTimerIfIdle();
+      window.speechSynthesis.cancel();
+
+      const utt = new SpeechSynthesisUtterance(text);
+      const voice = getAmericanVoice();
+      if (voice) utt.voice = voice;
+      utt.lang = `en-US`;
+      utt.rate = rate;
+
+      const labelEl = document.getElementById(`speak-btn-label`);
+      if (labelEl) labelEl.textContent = `Dictando…`;
+
+      utt.onboundary = function (ev) {
+        if (ev.name === `word` && text === APP_STATE.currentText) {
+          highlightSpeakingWord(ev.charIndex);
+        }
+      };
+
+      utt.onend = function () {
+        clearSpeakingHighlights();
+        if (repeatCount > 1) {
+          setTimeout(function () {
+            speakTextString(text, rate, repeatCount - 1);
+          }, 700);
+        } else {
+          if (labelEl) labelEl.textContent = `Dictar frase`;
+        }
+      };
+
+      utt.onerror = function () {
+        clearSpeakingHighlights();
+        if (labelEl) labelEl.textContent = `Dictar frase`;
+      };
+
+      window.speechSynthesis.speak(utt);
+    }
+
+    function speakCurrentText() {
+      const loops = APP_STATE.shadowLoop ? 2 : 1;
+      speakTextString(APP_STATE.currentText, APP_STATE.speechRate, loops);
+    }
+
+    function speakSelectedWord(rate) {
+      const tokens = getTokens();
+      const word = tokens[APP_STATE.selectedWordIdx];
+      if (!word) return;
+      const clean = word.replace(/[.,?!;:"']/g, ``);
+      speakTextString(clean, rate || APP_STATE.speechRate, 1);
+    }
+
+    /* ============================================================
+       8. MICROPHONE RECORDING & WORD-BY-WORD EVALUATION
+       ============================================================ */
+    function normalizeWordForCompare(w) {
+      return w.toLowerCase().replace(/[^a-z']/g, ``);
+    }
+
+    function levenshtein(a, b) {
+      const m = a.length, n = b.length;
+      const dp = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0));
+      for (let i = 0; i <= m; i++) dp[i][0] = i;
+      for (let j = 0; j <= n; j++) dp[0][j] = j;
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+        }
+      }
+      return dp[m][n];
+    }
+
+    function evaluateTranscriptAgainstTarget(spokenText) {
+      const targetTokens = getTokens().map(normalizeWordForCompare);
+      const spokenTokens = spokenText.trim().split(/\s+/).map(normalizeWordForCompare).filter(Boolean);
+
+      APP_STATE.spokenTranscript = spokenText;
+      const evaluations = [];
+      let sCursor = 0;
+      let okCount = 0;
+      let warnCount = 0;
+
+      for (let t = 0; t < targetTokens.length; t++) {
+        const target = targetTokens[t];
+        let bestIdx = -1;
+        let bestDist = 99;
+
+        const windowEnd = Math.min(spokenTokens.length, sCursor + 4);
+        for (let s = Math.max(0, sCursor - 1); s < windowEnd; s++) {
+          const cand = spokenTokens[s];
+          if (cand === target) {
+            bestIdx = s;
+            bestDist = 0;
+            break;
+          }
+          const d = levenshtein(target, cand);
+          if (d < bestDist) {
+            bestDist = d;
+            bestIdx = s;
+          }
+        }
+
+        if (bestDist === 0 && bestIdx !== -1) {
+          evaluations.push({ status: `ok`, heard: spokenTokens[bestIdx] });
+          okCount++;
+          sCursor = bestIdx + 1;
+        } else if (bestIdx !== -1 && bestDist <= Math.max(1, Math.floor(target.length * 0.38))) {
+          evaluations.push({ status: `warn`, heard: spokenTokens[bestIdx] });
+          warnCount++;
+          sCursor = bestIdx + 1;
+        } else {
+          const heardNearby = spokenTokens[sCursor] || `—`;
+          evaluations.push({ status: `miss`, heard: heardNearby });
+        }
+      }
+
+      APP_STATE.evaluations = evaluations;
+
+      const total = Math.max(1, targetTokens.length);
+      const score = Math.round(((okCount + warnCount * 0.5) / total) * 100);
+
+      const accVal = document.getElementById(`kpi-acc-val`);
+      const accChip = document.getElementById(`kpi-acc-chip`);
+      const accCard = document.getElementById(`kpi-card-acc`);
+      const accSub = document.getElementById(`kpi-acc-sub`);
+      const evalChip = document.getElementById(`eval-summary-chip`);
+
+      if (accVal) accVal.textContent = `${score}%`;
+      if (score >= 80) {
+        if (accChip) { accChip.textContent = `Excelente`; accChip.dataset.status = ``; }
+        if (accCard) accCard.dataset.status = `ok`;
+        if (evalChip) { evalChip.textContent = `${okCount}/${total} exactas`; evalChip.dataset.status = ``; }
+      } else if (score >= 50) {
+        if (accChip) { accChip.textContent = `En progreso`; accChip.dataset.status = `warn`; }
+        if (accCard) accCard.dataset.status = `warn`;
+        if (evalChip) { evalChip.textContent = `${okCount}/${total} exactas`; evalChip.dataset.status = `warn`; }
+      } else {
+        if (accChip) { accChip.textContent = `Reforzar`; accChip.dataset.status = `alert`; }
+        if (accCard) accCard.dataset.status = `alert`;
+        if (evalChip) { evalChip.textContent = `${okCount}/${total} exactas`; evalChip.dataset.status = `alert`; }
+      }
+      if (accSub) accSub.textContent = `Escuchado: "${spokenText}"`;
+
+      if (score >= 70) {
+        APP_STATE.phrasesCompleted++;
+        if (APP_STATE.streakDays === 0) APP_STATE.streakDays = 1;
+      }
+
+      renderFeedbackList();
+      renderStage();
+      updateKPIs();
+      persistState();
+    }
+
+    function renderFeedbackList() {
+      const list = document.getElementById(`eval-feedback-list`);
+      if (!list) return;
+      const tokens = getTokens();
+      if (!APP_STATE.evaluations.length) {
+        list.innerHTML = `<p style="margin: 0; color: var(--on-surface-variant); font-size: 0.9rem;">Cuando grabes tu repetición, aquí verás el detalle palabra por palabra.</p>`;
+        return;
+      }
+
+      list.innerHTML = ``;
+      tokens.forEach((tok, idx) => {
+        const ev = APP_STATE.evaluations[idx];
+        const info = lookupWordInfo(tok);
+        const row = document.createElement(`div`);
+        row.className = `feedback-row`;
+
+        const left = document.createElement(`div`);
+        left.innerHTML = `<strong>${tok}</strong> <span style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--on-surface-variant);">${info.ipa}</span>`;
+
+        const right = document.createElement(`span`);
+        right.className = `chip`;
+        if (ev.status === `ok`) {
+          right.textContent = `Bien`;
+        } else if (ev.status === `warn`) {
+          right.dataset.status = `warn`;
+          right.textContent = `Cerca: "${ev.heard}"`;
+        } else {
+          right.dataset.status = `alert`;
+          right.textContent = ev.heard === `—` ? `Omitida` : `Oído: "${ev.heard}"`;
+        }
+
+        row.appendChild(left);
+        row.appendChild(right);
+        list.appendChild(row);
+      });
+    }
+
+    function resetEvalReadout() {
+      const readout = document.getElementById(`mic-transcript-readout`);
+      const accVal = document.getElementById(`kpi-acc-val`);
+      const accChip = document.getElementById(`kpi-acc-chip`);
+      const accCard = document.getElementById(`kpi-card-acc`);
+      const accSub = document.getElementById(`kpi-acc-sub`);
+      const evalChip = document.getElementById(`eval-summary-chip`);
+
+      if (readout) readout.textContent = `Pulsa «Grabar y evaluar» mientras repites en voz alta al ritmo del audio.`;
+      if (accVal) accVal.textContent = `—%`;
+      if (accChip) { accChip.textContent = `Sin grabar`; accChip.dataset.status = `info`; }
+      if (accCard) accCard.dataset.status = `info`;
+      if (accSub) accSub.textContent = `Pulsa «Grabar y evaluar» para analizar cada palabra.`;
+      if (evalChip) { evalChip.textContent = `Esperando audio`; evalChip.dataset.status = `info`; }
+      renderFeedbackList();
+    }
+
+    function clearEvaluation() {
+      APP_STATE.evaluations = [];
+      APP_STATE.spokenTranscript = ``;
+      resetEvalReadout();
+      renderStage();
+    }
+
+    function startMicVisualizer() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
+      navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+        micStream = stream;
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        audioCtx = new Ctx();
+        const src = audioCtx.createMediaStreamSource(stream);
+        analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 256;
+        src.connect(analyser);
+        const data = new Uint8Array(analyser.frequencyBinCount);
+
+        function updateBar() {
+          if (!isRecording || !analyser) return;
+          analyser.getByteFrequencyData(data);
+          let sum = 0;
+          for (let i = 0; i < data.length; i++) sum += data[i];
+          const avg = sum / data.length;
+          const pct = Math.min(100, Math.round((avg / 90) * 100));
+          const fill = document.getElementById(`mic-level-fill`);
+          if (fill) fill.style.width = `${pct}%`;
+          levelAnimId = requestAnimationFrame(updateBar);
+        }
+        updateBar();
+      }).catch(function () {
+        // Ignore visualizer failure if mic already handled by SpeechRecognition
+      });
+    }
+
+    function stopMicVisualizer() {
+      if (levelAnimId) cancelAnimationFrame(levelAnimId);
+      levelAnimId = null;
+      const fill = document.getElementById(`mic-level-fill`);
+      if (fill) fill.style.width = `0%`;
+      if (micStream) {
+        micStream.getTracks().forEach(t => t.stop());
+        micStream = null;
+      }
+      if (audioCtx) {
+        audioCtx.close().catch(function () {});
+        audioCtx = null;
+      }
+    }
+
+    function toggleRecording() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const fallbackBox = document.getElementById(`fallback-eval-box`);
+
+      if (!SpeechRec) {
+        if (fallbackBox) fallbackBox.style.display = `block`;
+        showStageMessage(`Este navegador no expone reconocimiento de voz en vivo; usa el cuadro manual debajo del micrófono para evaluar tu repetición.`, true);
+        return;
+      }
+
+      if (isRecording && recognition) {
+        recognition.stop();
+        return;
+      }
+
+      startDailyTimerIfIdle();
+      recognition = new SpeechRec();
+      recognition.lang = `en-US`;
+      recognition.interimResults = true;
+      recognition.continuous = false;
+
+      const btn = document.getElementById(`btn-record`);
+      const label = document.getElementById(`record-btn-label`);
+      const panel = document.getElementById(`mic-panel`);
+      const readout = document.getElementById(`mic-transcript-readout`);
+
+      isRecording = true;
+      if (btn) { btn.classList.remove(`btn-secondary`); btn.classList.add(`btn-danger`); }
+      if (label) label.textContent = `Detener grabación`;
+      if (panel) panel.classList.add(`is-listening`);
+      if (readout) readout.textContent = `Escuchando en inglés (en-US)… habla ahora.`;
+
+      startMicVisualizer();
+      let finalTranscript = ``;
+
+      recognition.onresult = function (event) {
+        let interim = ``;
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          const piece = event.results[i][0].transcript;
+          if (event.results[i].isFinal) finalTranscript += `${piece} `;
+          else interim += piece;
+        }
+        const combined = `${finalTranscript}${interim}`.trim();
+        if (readout && combined) readout.textContent = `Escuchado: "${combined}"`;
+      };
+
+      recognition.onerror = function (ev) {
+        if (ev.error === `not-allowed` || ev.error === `service-not-allowed`) {
+          showStageMessage(`Permiso de micrófono denegado o bloqueado en esta vista. Habilita el micrófono o usa la evaluación manual abajo.`, true);
+          if (fallbackBox) fallbackBox.style.display = `block`;
+        } else if (ev.error === `no-speech`) {
+          if (readout) readout.textContent = `No se detectó voz. Acércate al micrófono e intenta de nuevo.`;
+        }
+      };
+
+      recognition.onend = function () {
+        isRecording = false;
+        stopMicVisualizer();
+        if (btn) { btn.classList.remove(`btn-danger`); btn.classList.add(`btn-secondary`); }
+        if (label) label.textContent = `Grabar y evaluar`;
+        if (panel) panel.classList.remove(`is-listening`);
+
+        const cleanFinal = finalTranscript.trim();
+        if (cleanFinal) {
+          evaluateTranscriptAgainstTarget(cleanFinal);
+        }
+      };
+
+      try {
+        recognition.start();
+      } catch (err) {
+        isRecording = false;
+        stopMicVisualizer();
+        if (fallbackBox) fallbackBox.style.display = `block`;
+      }
+    }
+
+    function evaluateManualTranscript() {
+      const inp = document.getElementById(`manual-spoken-input`);
+      const val = inp ? inp.value.trim() : ``;
+      if (!val) {
+        showStageMessage(`Escribe las palabras que pronunciaste para evaluarlas.`, true);
+        return;
+      }
+      showStageMessage(``, false);
+      startDailyTimerIfIdle();
+      evaluateTranscriptAgainstTarget(val);
+    }
+
+    /* ============================================================
+       9. DAILY 10-MINUTE PRACTICE TIMER
+       ============================================================ */
+    function startDailyTimerIfIdle() {
+      if (!APP_STATE.timerRunning) toggleDailyTimer();
+    }
+
+    function toggleDailyTimer() {
+      const btnLabel = document.getElementById(`timer-btn-label`);
+      if (APP_STATE.timerRunning) {
+        APP_STATE.timerRunning = false;
+        if (timerInterval) clearInterval(timerInterval);
+        timerInterval = null;
+        if (btnLabel) btnLabel.textContent = `Reanudar sesión`;
+      } else {
+        APP_STATE.timerRunning = true;
+        if (btnLabel) btnLabel.textContent = `Pausar sesión`;
+        timerInterval = setInterval(function () {
+          APP_STATE.dailySeconds++;
+          updateKPIs();
+          if (APP_STATE.dailySeconds % 10 === 0) persistState();
+        }, 1000);
+      }
+      updateKPIs();
+    }
+
+    function resetDailyProgress(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `¿Confirmar reinicio?`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Reiniciar hoy`;
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reiniciar hoy`;
+      APP_STATE.dailySeconds = 0;
+      APP_STATE.phrasesCompleted = 0;
+      updateKPIs();
+      persistState();
+    }
+
+    /* ============================================================
+       10. INITIALIZATION
+       ============================================================ */
+    async function initApp() {
+      await loadSavedState();
+
+      const tenseSel = document.getElementById(`select-tense`);
+      const polSel = document.getElementById(`select-polarity`);
+      const lenSel = document.getElementById(`select-length`);
+      if (tenseSel) tenseSel.value = APP_STATE.tenseId;
+      if (polSel) polSel.value = APP_STATE.polarity;
+      if (lenSel) lenSel.value = APP_STATE.lengthMode;
+
+      setSpeechRate(APP_STATE.speechRate);
+      renderGrammarCallout();
+      renderStage();
+      updateKPIs();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      if (`speechSynthesis` in window) {
+        window.speechSynthesis.getVoices();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    window.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
